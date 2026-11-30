@@ -82290,6 +82290,1593 @@
           "close": 13.61
         }
       ]
+    },
+    {
+      "date": "2026-11-30",
+      "stocks": [
+        {
+          "code": "603030",
+          "name": "全筑股份",
+          "lianban": 5,
+          "sector": "算力",
+          "close": 3.48
+        },
+        {
+          "code": "002872",
+          "name": "天圣制药",
+          "lianban": 5,
+          "sector": "ST摘帽",
+          "close": 9.45
+        },
+        {
+          "code": "002197",
+          "name": "证通电子",
+          "lianban": 4,
+          "sector": "算力",
+          "close": 8.54
+        },
+        {
+          "code": "603373",
+          "name": "安邦护卫",
+          "lianban": 3,
+          "sector": "机器人概念",
+          "close": 39.68
+        },
+        {
+          "code": "603051",
+          "name": "鹿山新材",
+          "lianban": 3,
+          "sector": "机器人概念",
+          "close": 26.36
+        },
+        {
+          "code": "600520",
+          "name": "三佳科技",
+          "lianban": 3,
+          "sector": "芯片",
+          "close": 24.28
+        },
+        {
+          "code": "002081",
+          "name": "金螳螂",
+          "lianban": 3,
+          "sector": "芯片",
+          "close": 5.3
+        },
+        {
+          "code": "000889",
+          "name": "中嘉博创",
+          "lianban": 3,
+          "sector": "算力",
+          "close": 4.73
+        },
+        {
+          "code": "002298",
+          "name": "中电鑫龙",
+          "lianban": 3,
+          "sector": "算力",
+          "close": 8.54
+        },
+        {
+          "code": "002261",
+          "name": "拓维信息",
+          "lianban": 3,
+          "sector": "华为概念",
+          "close": 25.37
+        },
+        {
+          "code": "000158",
+          "name": "常山北明",
+          "lianban": 3,
+          "sector": "华为概念",
+          "close": 16.8
+        },
+        {
+          "code": "603386",
+          "name": "骏亚科技",
+          "lianban": 3,
+          "sector": "PCB概念",
+          "close": 17.57
+        },
+        {
+          "code": "002565",
+          "name": "顺灏股份",
+          "lianban": 3,
+          "sector": "商业航天",
+          "close": 10.2
+        },
+        {
+          "code": "603080",
+          "name": "新疆火炬",
+          "lianban": 2,
+          "sector": "机器人概念",
+          "close": 18.63
+        },
+        {
+          "code": "603608",
+          "name": "天创股份",
+          "lianban": 2,
+          "sector": "机器人概念",
+          "close": 16.28
+        },
+        {
+          "code": "000026",
+          "name": "飞亚达",
+          "lianban": 2,
+          "sector": "机器人概念",
+          "close": 24.05
+        },
+        {
+          "code": "002708",
+          "name": "光洋股份",
+          "lianban": 2,
+          "sector": "机器人概念",
+          "close": 28.15
+        },
+        {
+          "code": "603009",
+          "name": "北特科技",
+          "lianban": 2,
+          "sector": "机器人概念",
+          "close": 49.68
+        },
+        {
+          "code": "603040",
+          "name": "新坐标",
+          "lianban": 2,
+          "sector": "机器人概念",
+          "close": 39.2
+        },
+        {
+          "code": "003033",
+          "name": "征和工业",
+          "lianban": 2,
+          "sector": "机器人概念",
+          "close": 76.93
+        },
+        {
+          "code": "603955",
+          "name": "灵动股份",
+          "lianban": 2,
+          "sector": "机器人概念",
+          "close": 31.0
+        },
+        {
+          "code": "002403",
+          "name": "爱仕达",
+          "lianban": 2,
+          "sector": "机器人概念",
+          "close": 10.91
+        },
+        {
+          "code": "603626",
+          "name": "科森科技",
+          "lianban": 2,
+          "sector": "机器人概念",
+          "close": 28.47
+        },
+        {
+          "code": "000700",
+          "name": "模塑科技",
+          "lianban": 2,
+          "sector": "机器人概念",
+          "close": 16.32
+        },
+        {
+          "code": "603119",
+          "name": "浙江荣泰",
+          "lianban": 2,
+          "sector": "机器人概念",
+          "close": 58.29
+        },
+        {
+          "code": "003021",
+          "name": "兆威机电",
+          "lianban": 2,
+          "sector": "机器人概念",
+          "close": 91.62
+        },
+        {
+          "code": "603236",
+          "name": "移远通信",
+          "lianban": 2,
+          "sector": "机器人概念",
+          "close": 94.22
+        },
+        {
+          "code": "603667",
+          "name": "五洲新春",
+          "lianban": 2,
+          "sector": "机器人概念",
+          "close": 53.7
+        },
+        {
+          "code": "002164",
+          "name": "宁波东力",
+          "lianban": 2,
+          "sector": "机器人概念",
+          "close": 25.49
+        },
+        {
+          "code": "002048",
+          "name": "宁波华翔",
+          "lianban": 2,
+          "sector": "机器人概念",
+          "close": 19.4
+        },
+        {
+          "code": "002990",
+          "name": "盛视科技",
+          "lianban": 2,
+          "sector": "机器人概念",
+          "close": 34.58
+        },
+        {
+          "code": "603893",
+          "name": "瑞芯微",
+          "lianban": 2,
+          "sector": "机器人概念",
+          "close": 232.89
+        },
+        {
+          "code": "002957",
+          "name": "科瑞技术",
+          "lianban": 2,
+          "sector": "机器人概念",
+          "close": 25.72
+        },
+        {
+          "code": "002975",
+          "name": "博杰股份",
+          "lianban": 2,
+          "sector": "机器人概念",
+          "close": 76.05
+        },
+        {
+          "code": "002779",
+          "name": "中坚科技",
+          "lianban": 2,
+          "sector": "机器人概念",
+          "close": 79.23
+        },
+        {
+          "code": "600114",
+          "name": "东睦股份",
+          "lianban": 2,
+          "sector": "机器人概念",
+          "close": 19.0
+        },
+        {
+          "code": "002979",
+          "name": "雷赛智能",
+          "lianban": 2,
+          "sector": "机器人概念",
+          "close": 51.18
+        },
+        {
+          "code": "300461",
+          "name": "田中精机",
+          "lianban": 2,
+          "sector": "机器人概念",
+          "close": 44.21
+        },
+        {
+          "code": "605118",
+          "name": "力鼎光电",
+          "lianban": 2,
+          "sector": "机器人概念",
+          "close": 25.58
+        },
+        {
+          "code": "603683",
+          "name": "晶华新材",
+          "lianban": 2,
+          "sector": "机器人概念",
+          "close": 14.62
+        },
+        {
+          "code": "603061",
+          "name": "金海通",
+          "lianban": 2,
+          "sector": "芯片",
+          "close": 209.74
+        },
+        {
+          "code": "600619",
+          "name": "海立股份",
+          "lianban": 2,
+          "sector": "芯片",
+          "close": 15.92
+        },
+        {
+          "code": "002119",
+          "name": "康强电子",
+          "lianban": 2,
+          "sector": "芯片",
+          "close": 19.93
+        },
+        {
+          "code": "002222",
+          "name": "福晶科技",
+          "lianban": 2,
+          "sector": "芯片",
+          "close": 52.2
+        },
+        {
+          "code": "688535",
+          "name": "华海诚科",
+          "lianban": 2,
+          "sector": "芯片",
+          "close": 94.02
+        },
+        {
+          "code": "600246",
+          "name": "万通发展",
+          "lianban": 2,
+          "sector": "芯片",
+          "close": 10.13
+        },
+        {
+          "code": "002409",
+          "name": "雅克科技",
+          "lianban": 2,
+          "sector": "芯片",
+          "close": 88.15
+        },
+        {
+          "code": "600641",
+          "name": "先导基电",
+          "lianban": 2,
+          "sector": "芯片",
+          "close": 30.54
+        },
+        {
+          "code": "300567",
+          "name": "精测电子",
+          "lianban": 2,
+          "sector": "芯片",
+          "close": 120.53
+        },
+        {
+          "code": "603297",
+          "name": "永新光学",
+          "lianban": 2,
+          "sector": "芯片",
+          "close": 105.97
+        },
+        {
+          "code": "600584",
+          "name": "长电科技",
+          "lianban": 2,
+          "sector": "芯片",
+          "close": 57.84
+        },
+        {
+          "code": "002338",
+          "name": "奥普光电",
+          "lianban": 2,
+          "sector": "芯片",
+          "close": 39.4
+        },
+        {
+          "code": "605358",
+          "name": "立昂微",
+          "lianban": 2,
+          "sector": "芯片",
+          "close": 29.78
+        },
+        {
+          "code": "603773",
+          "name": "沃格光电",
+          "lianban": 2,
+          "sector": "芯片",
+          "close": 54.81
+        },
+        {
+          "code": "001309",
+          "name": "德明利",
+          "lianban": 2,
+          "sector": "芯片",
+          "close": 190.77
+        },
+        {
+          "code": "002371",
+          "name": "北方华创",
+          "lianban": 2,
+          "sector": "芯片",
+          "close": 580.12
+        },
+        {
+          "code": "688485",
+          "name": "九州一轨",
+          "lianban": 2,
+          "sector": "芯片",
+          "close": 85.06
+        },
+        {
+          "code": "603283",
+          "name": "赛腾股份",
+          "lianban": 2,
+          "sector": "芯片",
+          "close": 42.52
+        },
+        {
+          "code": "603163",
+          "name": "圣晖集成",
+          "lianban": 2,
+          "sector": "芯片",
+          "close": 59.14
+        },
+        {
+          "code": "000962",
+          "name": "东方钽业",
+          "lianban": 2,
+          "sector": "芯片",
+          "close": 34.57
+        },
+        {
+          "code": "603986",
+          "name": "兆易创新",
+          "lianban": 2,
+          "sector": "芯片",
+          "close": 239.07
+        },
+        {
+          "code": "002971",
+          "name": "和远气体",
+          "lianban": 2,
+          "sector": "芯片",
+          "close": 34.36
+        },
+        {
+          "code": "688627",
+          "name": "精智达",
+          "lianban": 2,
+          "sector": "芯片",
+          "close": 249.79
+        },
+        {
+          "code": "603929",
+          "name": "亚翔集成",
+          "lianban": 2,
+          "sector": "芯片",
+          "close": 90.77
+        },
+        {
+          "code": "002156",
+          "name": "通富微电",
+          "lianban": 2,
+          "sector": "芯片",
+          "close": 44.14
+        },
+        {
+          "code": "688820",
+          "name": "盛合晶微",
+          "lianban": 2,
+          "sector": "芯片",
+          "close": 145.58
+        },
+        {
+          "code": "002631",
+          "name": "德尔未来",
+          "lianban": 2,
+          "sector": "芯片",
+          "close": 8.69
+        },
+        {
+          "code": "002642",
+          "name": "荣联科技",
+          "lianban": 2,
+          "sector": "算力",
+          "close": 10.08
+        },
+        {
+          "code": "002930",
+          "name": "宏川智慧",
+          "lianban": 2,
+          "sector": "算力",
+          "close": 7.35
+        },
+        {
+          "code": "603220",
+          "name": "中贝通信",
+          "lianban": 2,
+          "sector": "算力",
+          "close": 16.78
+        },
+        {
+          "code": "600410",
+          "name": "华胜天成",
+          "lianban": 2,
+          "sector": "算力",
+          "close": 22.99
+        },
+        {
+          "code": "600589",
+          "name": "大位科技",
+          "lianban": 2,
+          "sector": "算力",
+          "close": 6.52
+        },
+        {
+          "code": "000409",
+          "name": "云鼎科技",
+          "lianban": 2,
+          "sector": "算力",
+          "close": 8.93
+        },
+        {
+          "code": "002536",
+          "name": "飞龙股份",
+          "lianban": 2,
+          "sector": "算力",
+          "close": 26.86
+        },
+        {
+          "code": "603496",
+          "name": "恒为科技",
+          "lianban": 2,
+          "sector": "算力",
+          "close": 20.76
+        },
+        {
+          "code": "301316",
+          "name": "慧博云通",
+          "lianban": 2,
+          "sector": "算力",
+          "close": 46.38
+        },
+        {
+          "code": "002368",
+          "name": "太极股份",
+          "lianban": 2,
+          "sector": "算力",
+          "close": 12.07
+        },
+        {
+          "code": "300925",
+          "name": "法本信息",
+          "lianban": 2,
+          "sector": "算力",
+          "close": 15.97
+        },
+        {
+          "code": "920092",
+          "name": "汉鑫科技",
+          "lianban": 2,
+          "sector": "算力",
+          "close": 31.96
+        },
+        {
+          "code": "002272",
+          "name": "川润股份",
+          "lianban": 2,
+          "sector": "算力",
+          "close": 11.84
+        },
+        {
+          "code": "600797",
+          "name": "浙大网新",
+          "lianban": 2,
+          "sector": "算力",
+          "close": 6.49
+        },
+        {
+          "code": "605168",
+          "name": "三人行",
+          "lianban": 2,
+          "sector": "算力",
+          "close": 40.05
+        },
+        {
+          "code": "300843",
+          "name": "胜蓝股份",
+          "lianban": 2,
+          "sector": "算力",
+          "close": 109.87
+        },
+        {
+          "code": "603629",
+          "name": "利通电子",
+          "lianban": 2,
+          "sector": "算力",
+          "close": 68.59
+        },
+        {
+          "code": "002947",
+          "name": "恒铭达",
+          "lianban": 2,
+          "sector": "算力",
+          "close": 46.73
+        },
+        {
+          "code": "603636",
+          "name": "南威软件",
+          "lianban": 2,
+          "sector": "算力",
+          "close": 7.91
+        },
+        {
+          "code": "603090",
+          "name": "宏盛股份",
+          "lianban": 2,
+          "sector": "算力",
+          "close": 27.59
+        },
+        {
+          "code": "001339",
+          "name": "智微智能",
+          "lianban": 2,
+          "sector": "算力",
+          "close": 59.97
+        },
+        {
+          "code": "301391",
+          "name": "卡莱特",
+          "lianban": 2,
+          "sector": "算力",
+          "close": 82.56
+        },
+        {
+          "code": "603124",
+          "name": "江南新材",
+          "lianban": 2,
+          "sector": "算力",
+          "close": 74.82
+        },
+        {
+          "code": "002837",
+          "name": "英维克",
+          "lianban": 2,
+          "sector": "算力",
+          "close": 37.0
+        },
+        {
+          "code": "002290",
+          "name": "禾盛新材",
+          "lianban": 2,
+          "sector": "算力",
+          "close": 38.34
+        },
+        {
+          "code": "002929",
+          "name": "润建股份",
+          "lianban": 2,
+          "sector": "算力",
+          "close": 55.36
+        },
+        {
+          "code": "603757",
+          "name": "大元泵业",
+          "lianban": 2,
+          "sector": "算力",
+          "close": 36.85
+        },
+        {
+          "code": "600186",
+          "name": "莲花控股",
+          "lianban": 2,
+          "sector": "算力",
+          "close": 10.57
+        },
+        {
+          "code": "603306",
+          "name": "华懋科技",
+          "lianban": 2,
+          "sector": "光通信",
+          "close": 43.57
+        },
+        {
+          "code": "002281",
+          "name": "光迅科技",
+          "lianban": 2,
+          "sector": "光通信",
+          "close": 95.76
+        },
+        {
+          "code": "601869",
+          "name": "长飞光纤",
+          "lianban": 2,
+          "sector": "光通信",
+          "close": 243.58
+        },
+        {
+          "code": "600330",
+          "name": "天通股份",
+          "lianban": 2,
+          "sector": "光通信",
+          "close": 15.93
+        },
+        {
+          "code": "688195",
+          "name": "腾景科技",
+          "lianban": 2,
+          "sector": "光通信",
+          "close": 122.81
+        },
+        {
+          "code": "600353",
+          "name": "旭光电子",
+          "lianban": 2,
+          "sector": "光通信",
+          "close": 18.02
+        },
+        {
+          "code": "000988",
+          "name": "华工科技",
+          "lianban": 2,
+          "sector": "光通信",
+          "close": 70.97
+        },
+        {
+          "code": "002025",
+          "name": "航天电器",
+          "lianban": 2,
+          "sector": "光通信",
+          "close": 60.79
+        },
+        {
+          "code": "003031",
+          "name": "中瓷电子",
+          "lianban": 2,
+          "sector": "光通信",
+          "close": 85.26
+        },
+        {
+          "code": "603052",
+          "name": "可川科技",
+          "lianban": 2,
+          "sector": "光通信",
+          "close": 35.49
+        },
+        {
+          "code": "002384",
+          "name": "东山精密",
+          "lianban": 2,
+          "sector": "光通信",
+          "close": 87.75
+        },
+        {
+          "code": "600487",
+          "name": "亨通光电",
+          "lianban": 2,
+          "sector": "光通信",
+          "close": 41.94
+        },
+        {
+          "code": "600105",
+          "name": "永鼎股份",
+          "lianban": 2,
+          "sector": "光通信",
+          "close": 23.08
+        },
+        {
+          "code": "600498",
+          "name": "烽火通信",
+          "lianban": 2,
+          "sector": "光通信",
+          "close": 30.0
+        },
+        {
+          "code": "688827",
+          "name": "钶锐锶",
+          "lianban": 2,
+          "sector": "新型工业化",
+          "close": 104.21
+        },
+        {
+          "code": "001306",
+          "name": "夏厦精密",
+          "lianban": 2,
+          "sector": "新型工业化",
+          "close": 55.54
+        },
+        {
+          "code": "002046",
+          "name": "国机精工",
+          "lianban": 2,
+          "sector": "新型工业化",
+          "close": 33.14
+        },
+        {
+          "code": "603337",
+          "name": "杰克科技",
+          "lianban": 2,
+          "sector": "新型工业化",
+          "close": 41.5
+        },
+        {
+          "code": "300047",
+          "name": "天源迪科",
+          "lianban": 2,
+          "sector": "华为概念",
+          "close": 10.44
+        },
+        {
+          "code": "002897",
+          "name": "意华股份",
+          "lianban": 2,
+          "sector": "华为概念",
+          "close": 48.03
+        },
+        {
+          "code": "000062",
+          "name": "深圳华强",
+          "lianban": 2,
+          "sector": "华为概念",
+          "close": 20.24
+        },
+        {
+          "code": "603421",
+          "name": "鼎信通讯",
+          "lianban": 2,
+          "sector": "华为概念",
+          "close": 5.52
+        },
+        {
+          "code": "000034",
+          "name": "神州数码",
+          "lianban": 2,
+          "sector": "华为概念",
+          "close": 23.49
+        },
+        {
+          "code": "300663",
+          "name": "科蓝软件",
+          "lianban": 2,
+          "sector": "华为概念",
+          "close": 7.97
+        },
+        {
+          "code": "600839",
+          "name": "四川长虹",
+          "lianban": 2,
+          "sector": "华为概念",
+          "close": 7.29
+        },
+        {
+          "code": "688636",
+          "name": "智明达",
+          "lianban": 2,
+          "sector": "华为概念",
+          "close": 21.67
+        },
+        {
+          "code": "300339",
+          "name": "润和软件",
+          "lianban": 2,
+          "sector": "华为概念",
+          "close": 41.63
+        },
+        {
+          "code": "688629",
+          "name": "华丰科技",
+          "lianban": 2,
+          "sector": "华为概念",
+          "close": 133.2
+        },
+        {
+          "code": "603186",
+          "name": "华正新材",
+          "lianban": 2,
+          "sector": "PCB概念",
+          "close": 137.78
+        },
+        {
+          "code": "002436",
+          "name": "兴森科技",
+          "lianban": 2,
+          "sector": "PCB概念",
+          "close": 29.05
+        },
+        {
+          "code": "603956",
+          "name": "威派格",
+          "lianban": 2,
+          "sector": "PCB概念",
+          "close": 7.1
+        },
+        {
+          "code": "601208",
+          "name": "东材科技",
+          "lianban": 2,
+          "sector": "PCB概念",
+          "close": 31.16
+        },
+        {
+          "code": "002008",
+          "name": "大族激光",
+          "lianban": 2,
+          "sector": "PCB概念",
+          "close": 52.38
+        },
+        {
+          "code": "603256",
+          "name": "宏和科技",
+          "lianban": 2,
+          "sector": "PCB概念",
+          "close": 77.52
+        },
+        {
+          "code": "002916",
+          "name": "深南电路",
+          "lianban": 2,
+          "sector": "PCB概念",
+          "close": 247.41
+        },
+        {
+          "code": "600183",
+          "name": "生益科技",
+          "lianban": 2,
+          "sector": "PCB概念",
+          "close": 74.84
+        },
+        {
+          "code": "603990",
+          "name": "麦迪科技",
+          "lianban": 2,
+          "sector": "AI应用",
+          "close": 20.81
+        },
+        {
+          "code": "603739",
+          "name": "蔚蓝生物",
+          "lianban": 2,
+          "sector": "农业",
+          "close": 12.67
+        },
+        {
+          "code": "605376",
+          "name": "博迁新材",
+          "lianban": 2,
+          "sector": "元器件",
+          "close": 71.15
+        },
+        {
+          "code": "002484",
+          "name": "江海股份",
+          "lianban": 2,
+          "sector": "元器件",
+          "close": 34.32
+        },
+        {
+          "code": "605178",
+          "name": "时空科技",
+          "lianban": 2,
+          "sector": "并购重组",
+          "close": 52.79
+        },
+        {
+          "code": "600825",
+          "name": "新华传媒",
+          "lianban": 2,
+          "sector": "并购重组",
+          "close": 13.6
+        },
+        {
+          "code": "000766",
+          "name": "通化金马",
+          "lianban": 2,
+          "sector": "医药",
+          "close": 11.56
+        },
+        {
+          "code": "002723",
+          "name": "小崧股份",
+          "lianban": 2,
+          "sector": "家电",
+          "close": 6.14
+        },
+        {
+          "code": "002785",
+          "name": "万里石",
+          "lianban": 2,
+          "sector": "核电",
+          "close": 30.11
+        },
+        {
+          "code": "001393",
+          "name": "维通利",
+          "lianban": 2,
+          "sector": "智能电网",
+          "close": 38.8
+        },
+        {
+          "code": "002344",
+          "name": "海宁皮城",
+          "lianban": 2,
+          "sector": "零售",
+          "close": 4.07
+        },
+        {
+          "code": "000510",
+          "name": "新金路",
+          "lianban": 2,
+          "sector": "有色金属",
+          "close": 8.59
+        },
+        {
+          "code": "603950",
+          "name": "长源东谷",
+          "lianban": 2,
+          "sector": "燃气轮机",
+          "close": 30.38
+        },
+        {
+          "code": "603303",
+          "name": "得邦照明",
+          "lianban": 2,
+          "sector": "LED",
+          "close": 24.02
+        },
+        {
+          "code": "603663",
+          "name": "三祥新材",
+          "lianban": 2,
+          "sector": "非金属材料",
+          "close": 29.28
+        },
+        {
+          "code": "605018",
+          "name": "长华集团",
+          "lianban": 1,
+          "sector": "机器人概念",
+          "close": 13.9
+        },
+        {
+          "code": "300695",
+          "name": "兆丰股份",
+          "lianban": 1,
+          "sector": "机器人概念",
+          "close": 63.0
+        },
+        {
+          "code": "603500",
+          "name": "祥和实业",
+          "lianban": 1,
+          "sector": "机器人概念",
+          "close": 10.48
+        },
+        {
+          "code": "603686",
+          "name": "福龙马",
+          "lianban": 1,
+          "sector": "机器人概念",
+          "close": 12.87
+        },
+        {
+          "code": "002931",
+          "name": "锋龙股份",
+          "lianban": 1,
+          "sector": "机器人概念",
+          "close": 54.96
+        },
+        {
+          "code": "300984",
+          "name": "金沃股份",
+          "lianban": 1,
+          "sector": "机器人概念",
+          "close": 31.27
+        },
+        {
+          "code": "603286",
+          "name": "日盈电子",
+          "lianban": 1,
+          "sector": "机器人概念",
+          "close": 56.44
+        },
+        {
+          "code": "300652",
+          "name": "雷迪克",
+          "lianban": 1,
+          "sector": "机器人概念",
+          "close": 36.47
+        },
+        {
+          "code": "000559",
+          "name": "万向钱潮",
+          "lianban": 1,
+          "sector": "机器人概念",
+          "close": 11.34
+        },
+        {
+          "code": "301313",
+          "name": "凡拓数创",
+          "lianban": 1,
+          "sector": "机器人概念",
+          "close": 96.11
+        },
+        {
+          "code": "603007",
+          "name": "顺景科技",
+          "lianban": 1,
+          "sector": "机器人概念",
+          "close": 3.91
+        },
+        {
+          "code": "920220",
+          "name": "朗信电气",
+          "lianban": 1,
+          "sector": "机器人概念",
+          "close": 53.62
+        },
+        {
+          "code": "300115",
+          "name": "长盈精密",
+          "lianban": 1,
+          "sector": "机器人概念",
+          "close": 29.22
+        },
+        {
+          "code": "603179",
+          "name": "新泉股份",
+          "lianban": 1,
+          "sector": "机器人概念",
+          "close": 47.56
+        },
+        {
+          "code": "605288",
+          "name": "凯迪股份",
+          "lianban": 1,
+          "sector": "机器人概念",
+          "close": 61.85
+        },
+        {
+          "code": "001239",
+          "name": "永达股份",
+          "lianban": 1,
+          "sector": "机器人概念",
+          "close": 10.9
+        },
+        {
+          "code": "002535",
+          "name": "林州重机",
+          "lianban": 1,
+          "sector": "机器人概念",
+          "close": 2.42
+        },
+        {
+          "code": "002747",
+          "name": "埃斯顿",
+          "lianban": 1,
+          "sector": "机器人概念",
+          "close": 30.36
+        },
+        {
+          "code": "002857",
+          "name": "三晖电气",
+          "lianban": 1,
+          "sector": "机器人概念",
+          "close": 14.38
+        },
+        {
+          "code": "600699",
+          "name": "均胜电子",
+          "lianban": 1,
+          "sector": "机器人概念",
+          "close": 20.38
+        },
+        {
+          "code": "002026",
+          "name": "山东威达",
+          "lianban": 1,
+          "sector": "机器人概念",
+          "close": 13.13
+        },
+        {
+          "code": "603809",
+          "name": "豪能股份",
+          "lianban": 1,
+          "sector": "机器人概念",
+          "close": 8.9
+        },
+        {
+          "code": "300873",
+          "name": "海晨股份",
+          "lianban": 1,
+          "sector": "机器人概念",
+          "close": 12.95
+        },
+        {
+          "code": "920593",
+          "name": "鼎智科技",
+          "lianban": 1,
+          "sector": "机器人概念",
+          "close": 18.1
+        },
+        {
+          "code": "688071",
+          "name": "华依科技",
+          "lianban": 1,
+          "sector": "机器人概念",
+          "close": 40.01
+        },
+        {
+          "code": "603728",
+          "name": "鸣志电器",
+          "lianban": 1,
+          "sector": "机器人概念",
+          "close": 56.23
+        },
+        {
+          "code": "301550",
+          "name": "斯菱智驱",
+          "lianban": 1,
+          "sector": "机器人概念",
+          "close": 130.2
+        },
+        {
+          "code": "300901",
+          "name": "中胤科技",
+          "lianban": 1,
+          "sector": "芯片",
+          "close": 15.8
+        },
+        {
+          "code": "601908",
+          "name": "京运通",
+          "lianban": 1,
+          "sector": "芯片",
+          "close": 2.74
+        },
+        {
+          "code": "300720",
+          "name": "海川智能",
+          "lianban": 1,
+          "sector": "芯片",
+          "close": 48.67
+        },
+        {
+          "code": "600367",
+          "name": "红星发展",
+          "lianban": 1,
+          "sector": "芯片",
+          "close": 24.22
+        },
+        {
+          "code": "603516",
+          "name": "淳中科技",
+          "lianban": 1,
+          "sector": "芯片",
+          "close": 53.11
+        },
+        {
+          "code": "300688",
+          "name": "创业黑马",
+          "lianban": 1,
+          "sector": "算力",
+          "close": 35.28
+        },
+        {
+          "code": "002792",
+          "name": "通宇通讯",
+          "lianban": 1,
+          "sector": "算力",
+          "close": 24.81
+        },
+        {
+          "code": "002902",
+          "name": "铭普光磁",
+          "lianban": 1,
+          "sector": "光通信",
+          "close": 19.86
+        },
+        {
+          "code": "002248",
+          "name": "华东数控",
+          "lianban": 1,
+          "sector": "新型工业化",
+          "close": 9.36
+        },
+        {
+          "code": "300946",
+          "name": "恒而达",
+          "lianban": 1,
+          "sector": "新型工业化",
+          "close": 34.74
+        },
+        {
+          "code": "000410",
+          "name": "沈阳机床",
+          "lianban": 1,
+          "sector": "新型工业化",
+          "close": 6.82
+        },
+        {
+          "code": "920870",
+          "name": "恒进感应",
+          "lianban": 1,
+          "sector": "新型工业化",
+          "close": 12.22
+        },
+        {
+          "code": "000837",
+          "name": "秦川机床",
+          "lianban": 1,
+          "sector": "新型工业化",
+          "close": 10.16
+        },
+        {
+          "code": "300607",
+          "name": "拓斯达",
+          "lianban": 1,
+          "sector": "新型工业化",
+          "close": 33.18
+        },
+        {
+          "code": "600560",
+          "name": "金自天正",
+          "lianban": 1,
+          "sector": "新型工业化",
+          "close": 10.45
+        },
+        {
+          "code": "605133",
+          "name": "嵘泰股份",
+          "lianban": 1,
+          "sector": "新型工业化",
+          "close": 22.92
+        },
+        {
+          "code": "002892",
+          "name": "科力尔",
+          "lianban": 1,
+          "sector": "新型工业化",
+          "close": 9.52
+        },
+        {
+          "code": "920025",
+          "name": "凯达重工",
+          "lianban": 1,
+          "sector": "新型工业化",
+          "close": 10.06
+        },
+        {
+          "code": "002849",
+          "name": "威星智能",
+          "lianban": 1,
+          "sector": "华为概念",
+          "close": 13.75
+        },
+        {
+          "code": "600545",
+          "name": "卓郎智能",
+          "lianban": 1,
+          "sector": "PCB概念",
+          "close": 2.99
+        },
+        {
+          "code": "603226",
+          "name": "菲林格尔",
+          "lianban": 1,
+          "sector": "PCB概念",
+          "close": 23.44
+        },
+        {
+          "code": "603232",
+          "name": "格尔软件",
+          "lianban": 1,
+          "sector": "AI应用",
+          "close": 14.12
+        },
+        {
+          "code": "688489",
+          "name": "三未信安",
+          "lianban": 1,
+          "sector": "AI应用",
+          "close": 26.96
+        },
+        {
+          "code": "003029",
+          "name": "吉大正元",
+          "lianban": 1,
+          "sector": "AI应用",
+          "close": 16.64
+        },
+        {
+          "code": "600715",
+          "name": "文投控股",
+          "lianban": 1,
+          "sector": "AI应用",
+          "close": 3.03
+        },
+        {
+          "code": "601595",
+          "name": "上海电影",
+          "lianban": 1,
+          "sector": "AI应用",
+          "close": 34.28
+        },
+        {
+          "code": "605287",
+          "name": "德才股份",
+          "lianban": 1,
+          "sector": "AI应用",
+          "close": 39.34
+        },
+        {
+          "code": "002268",
+          "name": "电科网安",
+          "lianban": 1,
+          "sector": "AI应用",
+          "close": 13.5
+        },
+        {
+          "code": "000676",
+          "name": "智度股份",
+          "lianban": 1,
+          "sector": "AI应用",
+          "close": 7.0
+        },
+        {
+          "code": "300556",
+          "name": "丝路视觉",
+          "lianban": 1,
+          "sector": "AI应用",
+          "close": 25.16
+        },
+        {
+          "code": "002734",
+          "name": "利民股份",
+          "lianban": 1,
+          "sector": "农业",
+          "close": 10.2
+        },
+        {
+          "code": "000731",
+          "name": "四川美丰",
+          "lianban": 1,
+          "sector": "农业",
+          "close": 6.29
+        },
+        {
+          "code": "001325",
+          "name": "元创股份",
+          "lianban": 1,
+          "sector": "农业",
+          "close": 34.83
+        },
+        {
+          "code": "600371",
+          "name": "万向德农",
+          "lianban": 1,
+          "sector": "农业",
+          "close": 12.28
+        },
+        {
+          "code": "600467",
+          "name": "好当家",
+          "lianban": 1,
+          "sector": "农业",
+          "close": 4.18
+        },
+        {
+          "code": "603435",
+          "name": "嘉德利",
+          "lianban": 1,
+          "sector": "元器件",
+          "close": 35.0
+        },
+        {
+          "code": "002445",
+          "name": "中南文化",
+          "lianban": 1,
+          "sector": "并购重组",
+          "close": 3.51
+        },
+        {
+          "code": "600222",
+          "name": "太龙药业",
+          "lianban": 1,
+          "sector": "医药",
+          "close": 6.01
+        },
+        {
+          "code": "600165",
+          "name": "宁科生物",
+          "lianban": 1,
+          "sector": "医药",
+          "close": 2.77
+        },
+        {
+          "code": "002242",
+          "name": "九阳股份",
+          "lianban": 1,
+          "sector": "家电",
+          "close": 46.37
+        },
+        {
+          "code": "688203",
+          "name": "海正生材",
+          "lianban": 1,
+          "sector": "化工",
+          "close": 18.86
+        },
+        {
+          "code": "688179",
+          "name": "阿拉丁",
+          "lianban": 1,
+          "sector": "化工",
+          "close": 16.14
+        },
+        {
+          "code": "000922",
+          "name": "佳电股份",
+          "lianban": 1,
+          "sector": "核电",
+          "close": 9.96
+        },
+        {
+          "code": "600525",
+          "name": "长园集团",
+          "lianban": 1,
+          "sector": "智能电网",
+          "close": 4.18
+        },
+        {
+          "code": "600381",
+          "name": "青海春天",
+          "lianban": 1,
+          "sector": "ST摘帽",
+          "close": 4.22
+        },
+        {
+          "code": "000716",
+          "name": "黑芝麻",
+          "lianban": 1,
+          "sector": "食品饮料",
+          "close": 5.5
+        },
+        {
+          "code": "002037",
+          "name": "保利联合",
+          "lianban": 1,
+          "sector": "基础建设",
+          "close": 7.01
+        },
+        {
+          "code": "603105",
+          "name": "芯能科技",
+          "lianban": 1,
+          "sector": "电力",
+          "close": 7.81
+        },
+        {
+          "code": "603880",
+          "name": "南卫股份",
+          "lianban": 1,
+          "sector": "医疗器械",
+          "close": 6.11
+        },
+        {
+          "code": "002905",
+          "name": "金逸影视",
+          "lianban": 1,
+          "sector": "文化传媒",
+          "close": 8.93
+        },
+        {
+          "code": "000151",
+          "name": "中成股份",
+          "lianban": 1,
+          "sector": "中字头",
+          "close": 9.27
+        },
+        {
+          "code": "002150",
+          "name": "正泰电源",
+          "lianban": 1,
+          "sector": "电源",
+          "close": 18.24
+        },
+        {
+          "code": "002774",
+          "name": "快意电梯",
+          "lianban": 1,
+          "sector": "地产链",
+          "close": 16.5
+        }
+      ]
     }
   ]
 }
