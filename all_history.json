@@ -83877,6 +83877,627 @@
           "close": 16.5
         }
       ]
+    },
+    {
+      "date": "2026-12-03",
+      "stocks": [
+        {
+          "code": "000158",
+          "name": "常山北明",
+          "lianban": 6,
+          "sector": "华为概念",
+          "close": 22.36
+        },
+        {
+          "code": "000525",
+          "name": "红太阳",
+          "lianban": 3,
+          "sector": "化工",
+          "close": 5.7
+        },
+        {
+          "code": "603232",
+          "name": "格尔软件",
+          "lianban": 2,
+          "sector": "数字经济",
+          "close": 17.61
+        },
+        {
+          "code": "688030",
+          "name": "山石网科",
+          "lianban": 2,
+          "sector": "数字经济",
+          "close": 20.4
+        },
+        {
+          "code": "600198",
+          "name": "大唐电信",
+          "lianban": 2,
+          "sector": "数字经济",
+          "close": 7.28
+        },
+        {
+          "code": "603206",
+          "name": "嘉环科技",
+          "lianban": 2,
+          "sector": "华为概念",
+          "close": 18.47
+        },
+        {
+          "code": "000536",
+          "name": "华映科技",
+          "lianban": 2,
+          "sector": "华为概念",
+          "close": 3.61
+        },
+        {
+          "code": "002065",
+          "name": "东华软件",
+          "lianban": 2,
+          "sector": "华为概念",
+          "close": 7.38
+        },
+        {
+          "code": "002767",
+          "name": "先锋电子",
+          "lianban": 2,
+          "sector": "华为概念",
+          "close": 16.42
+        },
+        {
+          "code": "002642",
+          "name": "荣联科技",
+          "lianban": 2,
+          "sector": "华为概念",
+          "close": 12.6
+        },
+        {
+          "code": "003007",
+          "name": "直真科技",
+          "lianban": 2,
+          "sector": "华为概念",
+          "close": 40.7
+        },
+        {
+          "code": "000062",
+          "name": "深圳华强",
+          "lianban": 2,
+          "sector": "华为概念",
+          "close": 26.09
+        },
+        {
+          "code": "002388",
+          "name": "新亚制程",
+          "lianban": 2,
+          "sector": "华为概念",
+          "close": 6.18
+        },
+        {
+          "code": "603583",
+          "name": "捷昌驱动",
+          "lianban": 2,
+          "sector": "机器人概念",
+          "close": 30.64
+        },
+        {
+          "code": "600500",
+          "name": "中化国际",
+          "lianban": 1,
+          "sector": "化工",
+          "close": 4.32
+        },
+        {
+          "code": "600579",
+          "name": "中化装备",
+          "lianban": 1,
+          "sector": "化工",
+          "close": 6.86
+        },
+        {
+          "code": "301212",
+          "name": "联盛化学",
+          "lianban": 1,
+          "sector": "化工",
+          "close": 22.58
+        },
+        {
+          "code": "600470",
+          "name": "六国化工",
+          "lianban": 1,
+          "sector": "化工",
+          "close": 4.76
+        },
+        {
+          "code": "603169",
+          "name": "兰石重装",
+          "lianban": 1,
+          "sector": "化工",
+          "close": 5.18
+        },
+        {
+          "code": "300641",
+          "name": "正丹股份",
+          "lianban": 1,
+          "sector": "化工",
+          "close": 13.42
+        },
+        {
+          "code": "920304",
+          "name": "迪尔化工",
+          "lianban": 1,
+          "sector": "化工",
+          "close": 10.08
+        },
+        {
+          "code": "600328",
+          "name": "中盐化工",
+          "lianban": 1,
+          "sector": "化工",
+          "close": 5.4
+        },
+        {
+          "code": "600722",
+          "name": "金牛化工",
+          "lianban": 1,
+          "sector": "化工",
+          "close": 15.79
+        },
+        {
+          "code": "301518",
+          "name": "长华化学",
+          "lianban": 1,
+          "sector": "化工",
+          "close": 22.44
+        },
+        {
+          "code": "601678",
+          "name": "滨化股份",
+          "lianban": 1,
+          "sector": "化工",
+          "close": 4.64
+        },
+        {
+          "code": "000691",
+          "name": "亚太实业",
+          "lianban": 1,
+          "sector": "化工",
+          "close": 6.67
+        },
+        {
+          "code": "003017",
+          "name": "大洋生物",
+          "lianban": 1,
+          "sector": "化工",
+          "close": 20.31
+        },
+        {
+          "code": "002915",
+          "name": "中欣氟材",
+          "lianban": 1,
+          "sector": "化工",
+          "close": 14.92
+        },
+        {
+          "code": "002809",
+          "name": "红墙股份",
+          "lianban": 1,
+          "sector": "化工",
+          "close": 7.18
+        },
+        {
+          "code": "603823",
+          "name": "百合花",
+          "lianban": 1,
+          "sector": "化工",
+          "close": 33.12
+        },
+        {
+          "code": "000545",
+          "name": "金浦钛业",
+          "lianban": 1,
+          "sector": "化工",
+          "close": 2.0
+        },
+        {
+          "code": "600810",
+          "name": "神马股份",
+          "lianban": 1,
+          "sector": "化工",
+          "close": 4.99
+        },
+        {
+          "code": "002274",
+          "name": "华昌化工",
+          "lianban": 1,
+          "sector": "化工",
+          "close": 4.91
+        },
+        {
+          "code": "000555",
+          "name": "神州信息",
+          "lianban": 1,
+          "sector": "数字经济",
+          "close": 10.73
+        },
+        {
+          "code": "002268",
+          "name": "电科网安",
+          "lianban": 1,
+          "sector": "数字经济",
+          "close": 15.37
+        },
+        {
+          "code": "003029",
+          "name": "吉大正元",
+          "lianban": 1,
+          "sector": "数字经济",
+          "close": 20.49
+        },
+        {
+          "code": "002076",
+          "name": "星光股份",
+          "lianban": 1,
+          "sector": "数字经济",
+          "close": 2.34
+        },
+        {
+          "code": "688489",
+          "name": "三未信安",
+          "lianban": 1,
+          "sector": "数字经济",
+          "close": 41.34
+        },
+        {
+          "code": "300520",
+          "name": "科大国创",
+          "lianban": 1,
+          "sector": "数字经济",
+          "close": 25.79
+        },
+        {
+          "code": "002054",
+          "name": "德美化工",
+          "lianban": 1,
+          "sector": "数字经济",
+          "close": 6.74
+        },
+        {
+          "code": "301153",
+          "name": "中科江南",
+          "lianban": 1,
+          "sector": "数字经济",
+          "close": 20.71
+        },
+        {
+          "code": "002104",
+          "name": "恒宝股份",
+          "lianban": 1,
+          "sector": "数字经济",
+          "close": 9.47
+        },
+        {
+          "code": "003040",
+          "name": "楚天龙",
+          "lianban": 1,
+          "sector": "数字经济",
+          "close": 13.66
+        },
+        {
+          "code": "688651",
+          "name": "盛邦安全",
+          "lianban": 1,
+          "sector": "数字经济",
+          "close": 25.04
+        },
+        {
+          "code": "002017",
+          "name": "东信和平",
+          "lianban": 1,
+          "sector": "数字经济",
+          "close": 13.01
+        },
+        {
+          "code": "688027",
+          "name": "国盾量子",
+          "lianban": 1,
+          "sector": "数字经济",
+          "close": 413.06
+        },
+        {
+          "code": "688171",
+          "name": "纬德信息",
+          "lianban": 1,
+          "sector": "数字经济",
+          "close": 25.06
+        },
+        {
+          "code": "001322",
+          "name": "箭牌家居",
+          "lianban": 1,
+          "sector": "华为概念",
+          "close": 5.95
+        },
+        {
+          "code": "002152",
+          "name": "广电运通",
+          "lianban": 1,
+          "sector": "华为概念",
+          "close": 9.94
+        },
+        {
+          "code": "301208",
+          "name": "中亦科技",
+          "lianban": 1,
+          "sector": "华为概念",
+          "close": 32.11
+        },
+        {
+          "code": "600378",
+          "name": "昊华科技",
+          "lianban": 1,
+          "sector": "芯片",
+          "close": 35.22
+        },
+        {
+          "code": "002549",
+          "name": "凯美特气",
+          "lianban": 1,
+          "sector": "芯片",
+          "close": 12.6
+        },
+        {
+          "code": "002971",
+          "name": "和远气体",
+          "lianban": 1,
+          "sector": "芯片",
+          "close": 37.27
+        },
+        {
+          "code": "688146",
+          "name": "中船特气",
+          "lianban": 1,
+          "sector": "芯片",
+          "close": 179.76
+        },
+        {
+          "code": "002407",
+          "name": "多氟多",
+          "lianban": 1,
+          "sector": "芯片",
+          "close": 23.74
+        },
+        {
+          "code": "001358",
+          "name": "兴欣新材",
+          "lianban": 1,
+          "sector": "芯片",
+          "close": 33.06
+        },
+        {
+          "code": "002037",
+          "name": "保利联合",
+          "lianban": 1,
+          "sector": "民用爆破",
+          "close": 8.24
+        },
+        {
+          "code": "002096",
+          "name": "易普力",
+          "lianban": 1,
+          "sector": "民用爆破",
+          "close": 9.41
+        },
+        {
+          "code": "603977",
+          "name": "国泰集团",
+          "lianban": 1,
+          "sector": "民用爆破",
+          "close": 10.36
+        },
+        {
+          "code": "002783",
+          "name": "凯龙股份",
+          "lianban": 1,
+          "sector": "民用爆破",
+          "close": 7.46
+        },
+        {
+          "code": "603227",
+          "name": "雪峰科技",
+          "lianban": 1,
+          "sector": "民用爆破",
+          "close": 7.13
+        },
+        {
+          "code": "003002",
+          "name": "壶化股份",
+          "lianban": 1,
+          "sector": "民用爆破",
+          "close": 14.04
+        },
+        {
+          "code": "002265",
+          "name": "建设工业",
+          "lianban": 1,
+          "sector": "机器人概念",
+          "close": 23.91
+        },
+        {
+          "code": "002046",
+          "name": "国机精工",
+          "lianban": 1,
+          "sector": "机器人概念",
+          "close": 38.94
+        },
+        {
+          "code": "002093",
+          "name": "国脉科技",
+          "lianban": 1,
+          "sector": "机器人概念",
+          "close": 7.46
+        },
+        {
+          "code": "000564",
+          "name": "供销大集",
+          "lianban": 1,
+          "sector": "农业",
+          "close": 1.42
+        },
+        {
+          "code": "003042",
+          "name": "中农联合",
+          "lianban": 1,
+          "sector": "农业",
+          "close": 12.68
+        },
+        {
+          "code": "002069",
+          "name": "獐子岛",
+          "lianban": 1,
+          "sector": "农业",
+          "close": 3.74
+        },
+        {
+          "code": "603029",
+          "name": "天鹅股份",
+          "lianban": 1,
+          "sector": "农业",
+          "close": 16.56
+        },
+        {
+          "code": "605289",
+          "name": "罗曼股份",
+          "lianban": 1,
+          "sector": "算力",
+          "close": 60.56
+        },
+        {
+          "code": "002131",
+          "name": "利欧股份",
+          "lianban": 1,
+          "sector": "算力",
+          "close": 4.4
+        },
+        {
+          "code": "002909",
+          "name": "集泰股份",
+          "lianban": 1,
+          "sector": "算力",
+          "close": 5.82
+        },
+        {
+          "code": "002226",
+          "name": "江南化工",
+          "lianban": 1,
+          "sector": "实控人变更",
+          "close": 6.78
+        },
+        {
+          "code": "002246",
+          "name": "北化股份",
+          "lianban": 1,
+          "sector": "实控人变更",
+          "close": 24.74
+        },
+        {
+          "code": "000668",
+          "name": "荣丰控股",
+          "lianban": 1,
+          "sector": "实控人变更",
+          "close": 14.08
+        },
+        {
+          "code": "001223",
+          "name": "欧克科技",
+          "lianban": 1,
+          "sector": "PCB概念",
+          "close": 33.53
+        },
+        {
+          "code": "605198",
+          "name": "安德利",
+          "lianban": 1,
+          "sector": "PCB概念",
+          "close": 48.15
+        },
+        {
+          "code": "002232",
+          "name": "启明信息",
+          "lianban": 1,
+          "sector": "AI应用",
+          "close": 14.23
+        },
+        {
+          "code": "600560",
+          "name": "金自天正",
+          "lianban": 1,
+          "sector": "新型工业化",
+          "close": 11.08
+        },
+        {
+          "code": "002383",
+          "name": "合众思壮",
+          "lianban": 1,
+          "sector": "商业航天",
+          "close": 6.78
+        },
+        {
+          "code": "002058",
+          "name": "紫竹高科",
+          "lianban": 1,
+          "sector": "锂电池",
+          "close": 21.45
+        },
+        {
+          "code": "603738",
+          "name": "泰晶科技",
+          "lianban": 1,
+          "sector": "光通信",
+          "close": 25.98
+        },
+        {
+          "code": "600212",
+          "name": "绿能慧充",
+          "lianban": 1,
+          "sector": "汽车充电",
+          "close": 4.25
+        },
+        {
+          "code": "001308",
+          "name": "康冠科技",
+          "lianban": 1,
+          "sector": "端侧AI",
+          "close": 21.59
+        },
+        {
+          "code": "001255",
+          "name": "博菲电气",
+          "lianban": 1,
+          "sector": "轨道交通",
+          "close": 23.19
+        },
+        {
+          "code": "301311",
+          "name": "昆船智能",
+          "lianban": 1,
+          "sector": "电子烟",
+          "close": 18.48
+        },
+        {
+          "code": "002316",
+          "name": "亚联发展",
+          "lianban": 1,
+          "sector": "智能电网",
+          "close": 4.22
+        },
+        {
+          "code": "000788",
+          "name": "北大医药",
+          "lianban": 1,
+          "sector": "医药",
+          "close": 5.13
+        }
+      ]
     }
   ]
 }
