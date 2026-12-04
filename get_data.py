@@ -1,10 +1,14 @@
 import json
 import requests
 import time
-from datetime import date
+from datetime import datetime, timedelta, timezone
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
-TODAY = str(date.today())
+# 北京时间（UTC+8）。GitHub 运行机是 UTC，用 date.today() 会在
+# 北京时间上午把"今日"算成昨天、任务延迟跨过 UTC 午夜又会跳成
+# 北京时间今天而接口还没更新，导致整天数据被判定休市丢弃。
+BJ_TZ = timezone(timedelta(hours=8))
+TODAY = str(datetime.now(BJ_TZ).date())
 # 重试配置
 RETRY_TIMES = 3       # 最大重试次数
 RETRY_DELAY = 0.3     # 重试间隔秒
@@ -30,8 +34,10 @@ HOST_HIST  = "apphis.kaipanhong.com"
 error_stock_list = []
 
 # ==============================
-# 获取涨停列表：传日期自动判断
-# 新增：当日接口校验返回Date是否等于今天，不等则判定休市
+# 获取涨停列表：传日期自动判断（今日走当日接口，过去日期走历史接口）
+# 接口返回的 Date 与查询日期是否一致由调用方校验，这里不丢弃数据：
+# 当日接口在复盘更新前 Date 仍是上一交易日，丢弃会连那天一起丢。
+# 历史接口对休市日返回 Date=查询日、StockList 为空。
 # ==============================
 def get_zt_list(query_date):
     if query_date == TODAY:
@@ -67,21 +73,15 @@ def get_zt_list(query_date):
     headers = BASE_HEADERS.copy()
     headers["Host"] = host
 
-    try:
-        res = requests.post(url, headers=headers, data=data, timeout=15)
-        res_json = res.json()
-        
-        # 关键逻辑：只校验当天日期
-        if query_date == TODAY:
-            # 接口返回Date和当前日期不一致 → 休市不开盘
-            if res_json.get("Date", "") != TODAY:
-                print(f"⚠️ 接口返回日期{res_json.get('Date')} 不等于今日{TODAY}，判定休市不开盘")
-                return None
-        
-        return res_json
-    except Exception as e:
-        print(f"获取涨停列表异常: {query_date}, 错误: {str(e)}")
-        return None
+    for retry in range(RETRY_TIMES):
+        try:
+            res = requests.post(url, headers=headers, data=data, timeout=15)
+            return res.json()
+        except Exception as e:
+            print(f"【重试{retry+1}/{RETRY_TIMES}】获取涨停列表异常: {query_date}, 错误: {str(e)[:80]}")
+            if retry < RETRY_TIMES - 1:
+                time.sleep(RETRY_DELAY)
+    return None
 
 # ==============================
 # 获取个股价格：带重试 + 价格0判定 + 错误记录
