@@ -217,9 +217,11 @@ function renderFocus(day){
 function renderBreak(day){
   const list = day.break_pool.filter(matches);
   $("breakCount").textContent = `(${list.length}/${day.break_pool.length})`;
-  $("breakList").innerHTML = list.length ? `<div class="grid">${list.map(s =>
-    stockCard(s, `<div class="rows"><b>最高 ${s.max_lianban} 板</b> · 上次涨停 ${esc(s.last_limit_date)} · 已断 ${s.broken_days} 天</div>`)
-  ).join("")}</div>` : '<div class="empty">5 天内无 3 板及以上断板个股</div>';
+  $("breakList").innerHTML = list.length ? `<div class="grid">${list.map(s => {
+    const d = (s.last_limit_date || "").slice(5).replace("-", "/");
+    const broken = s.broken_days === 0 ? "今日断板" : `断${s.broken_days}交易日`;
+    return stockCard(s, `<div class="rows"><b>${s.max_lianban}板</b> · ${d}涨停 · ${broken}</div>`);
+  }).join("")}</div>` : '<div class="empty">5 天内无 3 板及以上断板个股</div>';
 }
 
 function renderLadder(){

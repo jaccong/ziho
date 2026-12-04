@@ -39,7 +39,7 @@ class BreakPoolTest(unittest.TestCase):
         pool = break_pool_for(data, 2)
         self.assertEqual([s["code"] for s in pool], ["A"])
         self.assertEqual(pool[0]["max_lianban"], 3)
-        self.assertEqual(pool[0]["broken_days"], 2)
+        self.assertEqual(pool[0]["broken_days"], 1)
 
 
 class NormalizeTest(unittest.TestCase):

@@ -99,7 +99,9 @@ def break_pool_for(days, idx):
         if item["max_lianban"] >= 3 and code not in today_codes:
             li = last_idx[code]
             item["last_limit_date"] = days[li]["date"]
-            item["broken_days"] = idx - li
+            # 已断交易日数：上次涨停与所选日之间完整的交易日数，
+            # 不含两端（昨日涨停、今日断板 = 0，页面显示"今日断板"）
+            item["broken_days"] = idx - li - 1
             result.append(item)
     result.sort(key=lambda s: (-s["max_lianban"], s["broken_days"], s["code"]))
     return result
