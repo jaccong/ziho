@@ -2,8 +2,13 @@ import json
 from datetime import datetime, timedelta, timezone
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
-# 导入你刚才的get_data.py
-from get_data import get_zt_list, get_price, print_error_report
+from get_data import (
+    get_stock_detail,
+    get_zt_list,
+    normalize_sectors,
+    normalize_zt_row,
+    print_error_report,
+)
 
 # 北京时间（UTC+8），不要用运行机的 UTC 日期
 BJ_TZ = timezone(timedelta(hours=8))
@@ -41,24 +46,43 @@ def fetch_day(query_date):
 
     print(f"✅ {query_date} 涨停数：{len(stock_list)}")
 
-    # 多线程调用get_data.py的get_price（过去日期自动走历史接口）
-    price_map = {}
+    rows = [normalize_zt_row(s) for s in stock_list]
+    # 多线程获取个股详细盘口（过去日期自动走历史接口）。
+    # 以前这里只取收盘价，换手/成交额/封单/市值等字段全被丢弃。
+    detail_map = {}
     with ThreadPoolExecutor(MAX_WORKERS) as exe:
-        task_map = {exe.submit(get_price, s[0], query_date): s[0] for s in stock_list}
+        task_map = {
+            exe.submit(get_stock_detail, r["code"], query_date): r["code"]
+            for r in rows
+        }
         for fut in as_completed(task_map):
-            price_map[task_map[fut]] = fut.result()
+            detail_map[task_map[fut]] = fut.result()
+
+    stocks = []
+    missing = 0
+    for row in rows:
+        detail = detail_map.get(row["code"])
+        stock = dict(row)
+        if detail:
+            stock.update(detail)
+        else:
+            missing += 1
+            stock["close"] = None
+            stock["detail_missing"] = True
+        stocks.append(stock)
+
+    # 详情大面积缺失说明接口异常，整天不入库，等后续补抓；
+    # 个别缺失则保留名单并标记，页面上显示为缺失而不是假数据。
+    if rows and missing / len(rows) > 0.05:
+        print(f"⚠️ {query_date} 详情缺失 {missing}/{len(rows)}，整天暂不入库")
+        return None
 
     return {
         "date": query_date,
-        "stocks": [
-            {
-                "code": s[0],
-                "name": s[1],
-                "lianban": s[2],
-                "sector": s[5] if len(s) >= 6 else "未知",
-                "close": price_map.get(s[0], 0.0)
-            } for s in stock_list
-        ]
+        "schema_version": 2,
+        "fetched_at": datetime.now(BJ_TZ).isoformat(timespec="seconds"),
+        "sectors": normalize_sectors(zt_data.get("ZhuShuList")),
+        "stocks": stocks,
     }
 
 
@@ -105,8 +129,10 @@ if __name__ == "__main__":
         exit()
 
     history["days"].sort(key=lambda x: x["date"])
+    history["schema_version"] = 2
+    history["updated_at"] = datetime.now(BJ_TZ).isoformat(timespec="seconds")
     with open("all_history.json", "w", encoding="utf-8") as f:
-        json.dump(history, f, ensure_ascii=False, indent=2)
+        json.dump(history, f, ensure_ascii=False, separators=(",", ":"))
 
     print(f"✅ 已入库日期：{added}，历史总库共 {len(history['days'])} 个交易日")
 
