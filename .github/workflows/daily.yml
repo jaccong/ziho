@@ -14,6 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      actions: write
     steps:
       - name: 检出仓库
         uses: actions/checkout@v4
@@ -55,3 +56,10 @@ jobs:
       - name: 同步 serv00 看板
         if: steps.commit.outputs.changed == 'true'
         run: curl -sS https://ziho.ccwu.cc/ban/save.php
+
+      # GITHUB_TOKEN 推的提交不会触发 pages.yml 的 on:push，必须显式 dispatch
+      - name: 触发 Pages 部署
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main
