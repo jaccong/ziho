@@ -2,8 +2,12 @@ name: 每日涨停自动更新
 on:
   workflow_dispatch:
   schedule:
-    # 北京时间 23:00 = UTC 15:00，周一～周五
+    # 北京时间 17:38 = UTC 09:38，每天（休市日脚本自动跳过，缺失自动补抓）
     - cron: '38 9 * * *'
+
+concurrency:
+  group: daily-update
+  cancel-in-progress: false
 
 jobs:
   run:
@@ -11,74 +15,43 @@ jobs:
     permissions:
       contents: write
     steps:
-      - name: 【进度1/7】检出仓库代码
+      - name: 检出仓库
         uses: actions/checkout@v4
 
-      - name: 【进度2/7】配置Python3.11
+      - name: 配置 Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
-      - name: 【进度3/7】安装依赖库
+      - name: 安装依赖并跑测试
         run: |
-          echo "开始安装requests依赖..."
           pip install requests
-          echo "依赖安装完成"
+          python -m unittest discover -s tests
 
-      - name: 【进度4/7】执行每日抓取脚本 生成原始JSON
-        run: |
-          echo ">>>>>>>>>> 开始执行 daily_update.py <<<<<<<<<<"
-          python daily_update.py
-          echo ">>>>>>>>>> 抓取脚本执行完成 <<<<<<<<<<"
+      - name: 抓取涨停数据（名单 + 个股详情）
+        run: python daily_update.py
 
-      - name: 【进度5/7】检测JSON文件是否有变更
-        id: check_change
+      - name: 校验数据
+        run: python validate_data.py
+
+      - name: 生成看板数据
+        run: python build_dashboard.py
+
+      - name: 提交并推送
+        id: commit
         run: |
-          echo "开始检测本地JSON文件变动..."
-          # 关键修复：屏蔽退出码报错，手动判断变更
-          set +e
-          git diff --quiet *.json
-          ret=$?
-          set -e
-          
-          if [ $ret -eq 0 ]; then
-            echo "✅ 检测结果：JSON无任何修改，无需后续流程"
-            echo "has_change=false" >> $GITHUB_OUTPUT
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add all_history.json docs/data
+          if git diff --cached --quiet; then
+            echo "无数据变更"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
           else
-            echo "✅ 检测结果：JSON有新增/修改，继续执行后续流程"
-            echo "has_change=true" >> $GITHUB_OUTPUT
+            git commit -m "🤖 涨停数据更新：$(TZ=Asia/Shanghai date +%Y-%m-%d)"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: 【进度6/7】首次提交入库并推送
-        if: steps.check_change.outputs.has_change == 'true'
-        run: |
-          echo ">>>>>>>>>> 开始首次Git提交入库 <<<<<<<<<<"
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add *.json
-          git commit -m "🤖 列表自动更新：$(date +%Y-%m-%d)"|| echo "无文件变更，跳过提交"
-          git push || echo "推送跳过"
-          echo ">>>>>>>>>> 首次提交入库完成 <<<<<<<<<<"
-
-      - name: 【进度7/7】执行第二个处理脚本 生成衍生JSON
-        if: steps.check_change.outputs.has_change == 'true'
-        run: |
-          echo ">>>>>>>>>> 开始执行第二个Python脚本 <<<<<<<<<<"
-          python test.py
-          echo ">>>>>>>>>> 第二个脚本执行完成 <<<<<<<<<<"
-
-      - name: 【补充进度】二次提交衍生JSON
-        if: steps.check_change.outputs.has_change == 'true'
-        run: |
-          echo ">>>>>>>>>> 开始二次提交新生成JSON <<<<<<<<<<"
-          git add *.json
-          git commit -m "🤖 价池数据生成更新：$(date +%Y-%m-%d)"|| echo "无新文件变更，跳过提交"
-          git push || echo "推送跳过"
-          echo ">>>>>>>>>> 二次提交完成 <<<<<<<<<<"
-          
-      - name: 【最终步骤】触发远端PHP接口
-        if: steps.check_change.outputs.has_change == 'true'
-        run: |
-          echo ">>>>>>>>>> 开始调用远端PHP接口 <<<<<<<<<<"
-          curl -sS https://ziho.ccwu.cc/ban/save.php
-          echo ">>>>>>>>>> PHP接口调用完成 <<<<<<<<<<"
+      - name: 同步 serv00 看板
+        if: steps.commit.outputs.changed == 'true'
+        run: curl -sS https://ziho.ccwu.cc/ban/save.php
