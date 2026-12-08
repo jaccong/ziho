@@ -69,6 +69,18 @@ h2{font-size:16px;margin-bottom:4px}
 .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
 .toolbar .spacer{flex:1}
 footer{color:var(--muted);font-size:12px;text-align:center;padding:8px 0 20px}
+.shot{position:fixed;inset:0;z-index:50;background:#fff;color:#111;
+  overflow:auto;padding:18px 14px 28px}
+.shot[hidden]{display:none}
+.shot .date{font-size:13px;color:#666;text-align:center;margin-bottom:10px}
+.shot h2{font-size:18px;margin:14px 0 8px}
+.shot h2.focus-t{color:#b54708}.shot h2.break-t{color:#175cd3}
+.shot .names{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 6px}
+.shot .names span{font-size:16px;font-weight:600;text-align:center;
+  border:1px solid #e2e7f0;border-radius:8px;padding:7px 2px;white-space:nowrap}
+.shot .close{position:fixed;top:10px;right:12px;width:34px;height:34px;
+  border-radius:50%;border:1px solid #ddd;background:#fff;color:#666;
+  font-size:17px;line-height:1;padding:0}
 @media (max-width:560px){body{padding:10px}.grid{grid-template-columns:1fr 1fr}}
 </style>
 </head>
@@ -84,6 +96,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:8px 0 20px}
       <select id="dateSelect" aria-label="交易日"></select>
       <button id="nextBtn" title="下一交易日">›</button>
       <button id="latestBtn">最新</button>
+      <button id="shotBtn">📸 截图名单</button>
     </div>
   </header>
 
@@ -122,6 +135,11 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:8px 0 20px}
   <div id="ladder"></div>
 
   <footer id="footer"></footer>
+</div>
+
+<div class="shot" id="shotView" hidden>
+  <button class="close" id="shotClose" aria-label="关闭">✕</button>
+  <div id="shotBody"></div>
 </div>
 
 <script>
@@ -202,10 +220,14 @@ function renderSectors(day){
     btn.onclick = () => { state.sector = btn.dataset.sector; render(); });
 }
 
-function renderFocus(day){
+function currentFocus(day){
   const byCode = new Map(state.stocks.map(s => [s.code, s]));
-  const list = day.focus.map(f => ({...byCode.get(f.code), ...f}))
-                        .filter(s => s.code && matches(s));
+  return day.focus.map(f => ({...byCode.get(f.code), ...f}))
+                  .filter(s => s.code && matches(s));
+}
+
+function renderFocus(day){
+  const list = currentFocus(day);
   $("focusCount").textContent = `(${list.length}/${day.focus.length})`;
   $("focusList").innerHTML = list.length ? `<div class="grid">${list.map(s => {
     const dots = [...s.timeline].map(c =>
@@ -223,6 +245,21 @@ function renderBreak(day){
     const broken = s.broken_days === 0 ? "今日断板" : `断${s.broken_days}交易日`;
     return stockCard(s, `<div class="rows"><b>${s.max_lianban}板</b> · ${d}涨停 · ${broken}</div>`);
   }).join("")}</div>` : '<div class="empty">5 天内无 3 板及以上断板个股</div>';
+}
+
+function openShot(){
+  const day = state.index.days[state.dayIdx];
+  const focus = currentFocus(day);
+  const brk = day.break_pool.filter(matches);
+  const names = list => list.length
+    ? `<div class="names">${list.map(s => `<span>${esc(s.name)}</span>`).join("")}</div>`
+    : '<div class="empty">无</div>';
+  const filterNote = state.sector !== "all" ? ` · ${esc(state.sector)}` : "";
+  $("shotBody").innerHTML =
+    `<div class="date">${day.date}${filterNote}</div>
+     <h2 class="focus-t">🔥 重点关注（${focus.length}）</h2>${names(focus)}
+     <h2 class="break-t">💙 断板池（${brk.length}）</h2>${names(brk)}`;
+  $("shotView").hidden = false;
 }
 
 function renderLadder(){
@@ -293,6 +330,8 @@ async function init(){
       loadDay(days.findIndex(d => d.date === e.target.value));
     $("search").oninput = e => { state.query = e.target.value.trim(); render(); };
     $("sortSelect").onchange = e => { state.sort = e.target.value; render(); };
+    $("shotBtn").onclick = openShot;
+    $("shotClose").onclick = () => { $("shotView").hidden = true; };
     await loadDay(days.length - 1);
   } catch (err) {
     $("meta").textContent = "加载失败：" + err.message;
