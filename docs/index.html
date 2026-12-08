@@ -81,13 +81,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:8px 0 20px}
 .shot .close{position:fixed;top:10px;right:12px;width:34px;height:34px;
   border-radius:50%;border:1px solid #ddd;background:#fff;color:#666;
   font-size:17px;line-height:1;padding:0}
-body.simple .kpis,body.simple #sectorCard,body.simple .sub,
-body.simple .rows,body.simple .timeline,body.simple .badges,
-body.simple .code,body.simple footer{display:none}
-body.simple .grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
-body.simple .stock{padding:9px 4px;text-align:center}
-@media (max-width:560px){body{padding:10px}.grid{grid-template-columns:1fr 1fr}
-  body.simple .grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:560px){body{padding:10px}.grid{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -102,8 +96,7 @@ body.simple .stock{padding:9px 4px;text-align:center}
       <select id="dateSelect" aria-label="交易日"></select>
       <button id="nextBtn" title="下一交易日">›</button>
       <button id="latestBtn">最新</button>
-      <button id="shotBtn">📸 截图名单</button>
-      <button id="simpleBtn">一键简化</button>
+      <button id="shotBtn" title="截图名单" aria-label="截图名单">📸</button>
     </div>
   </header>
 
@@ -339,10 +332,6 @@ async function init(){
     $("sortSelect").onchange = e => { state.sort = e.target.value; render(); };
     $("shotBtn").onclick = openShot;
     $("shotClose").onclick = () => { $("shotView").hidden = true; };
-    $("simpleBtn").onclick = () => {
-      const on = document.body.classList.toggle("simple");
-      $("simpleBtn").textContent = on ? "恢复完整" : "一键简化";
-    };
     await loadDay(days.length - 1);
   } catch (err) {
     $("meta").textContent = "加载失败：" + err.message;
