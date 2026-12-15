@@ -24,7 +24,7 @@ STOCK_FIELDS = [
     "pre_close", "open", "high", "low", "change_pct", "turnover_rate",
     "amount", "volume_ratio", "amplitude", "float_value",
     "actual_float_value", "market_value", "seal_amount_est",
-    "bid1_volume_lots",
+    "bid1_volume_lots", "vol_vs_yday",
 ]
 
 
@@ -108,6 +108,7 @@ def break_pool_for(days, idx):
             item["today_change_pct"] = quote.get("change_pct")
             item["today_turnover_rate"] = quote.get("turnover_rate")
             item["today_amount"] = quote.get("amount")
+            item["today_vol_vs_yday"] = quote.get("vol_vs_yday")
             result.append(item)
     result.sort(key=lambda s: (-s["max_lianban"], s["broken_days"], s["code"]))
     return result

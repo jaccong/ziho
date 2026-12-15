@@ -177,7 +177,7 @@ function stockRows(s){
     <div><b>${esc(s.sector)}</b> · 收盘 <b>${fmtNum(s.close)}</b>${pct}</div>
     <div>封板 <b>${esc(s.limit_time || "—")}</b> · 换手 <b>${fmtNum(s.turnover_rate)}%</b></div>
     <div>成交 <b>${fmtMoney(s.amount)}</b> · 封单 <b>${fmtMoney(s.seal_amount_est)}</b></div>
-    <div>流通市值 <b>${fmtMoney(s.actual_float_value ?? s.float_value)}</b></div>
+    <div>流通市值 <b>${fmtMoney(s.actual_float_value ?? s.float_value)}</b> · 量比昨 <b>${s.vol_vs_yday == null ? "—" : fmtNum(s.vol_vs_yday) + "倍"}</b></div>
   </div>`;
 }
 
@@ -252,7 +252,7 @@ function renderBreak(day){
       <div class="rows"><b>${s.max_lianban}板</b> · ${d}涨停 · ${broken}</div>
       <div class="rows"><div><b>${esc(s.sector)}</b> · 收盘 <b>${fmtNum(close)}</b>${pctHtml}</div>
       <div>换手 <b>${fmtNum(s.today_turnover_rate ?? s.turnover_rate)}%</b> · 成交 <b>${fmtMoney(s.today_amount ?? s.amount)}</b></div>
-      <div>流通市值 <b>${fmtMoney(s.actual_float_value ?? s.float_value)}</b></div></div>
+      <div>流通市值 <b>${fmtMoney(s.actual_float_value ?? s.float_value)}</b> · 量比昨 <b>${s.today_vol_vs_yday == null ? "—" : fmtNum(s.today_vol_vs_yday) + "倍"}</b></div></div>
     </div>`;
   }).join("")}</div>` : '<div class="empty">5 天内无 3 板及以上断板个股</div>';
 }

@@ -36,10 +36,12 @@ class BreakPoolTest(unittest.TestCase):
             [("B", 1)],
             [("B", 2)],
         ])
-        data[2]["break_quotes"] = {"A": {"close": 9.5, "change_pct": -5.0}}
+        data[2]["break_quotes"] = {"A": {"close": 9.5, "change_pct": -5.0,
+                                         "vol_vs_yday": 0.62}}
         pool = break_pool_for(data, 2)
         self.assertEqual(pool[0]["today_close"], 9.5)
         self.assertEqual(pool[0]["today_change_pct"], -5.0)
+        self.assertEqual(pool[0]["today_vol_vs_yday"], 0.62)
         self.assertEqual([s["code"] for s in pool], ["A"])
         self.assertEqual(pool[0]["max_lianban"], 3)
         self.assertEqual(pool[0]["broken_days"], 1)

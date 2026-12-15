@@ -111,10 +111,62 @@ def fill_break_quotes(history, dates):
             if detail and detail.get("close"):
                 by_date[date][1]["break_quotes"][code] = {
                     k: detail.get(k)
-                    for k in ("close", "change_pct", "turnover_rate", "amount")}
+                    for k in ("close", "change_pct", "turnover_rate", "amount",
+                              "volume_lots")}
     filled = sum(1 for date, code in tasks
                  if code in by_date[date][1]["break_quotes"])
     print(f"💙 断板行情补齐 {filled}/{len(tasks)}")
+    return filled
+
+
+def _known_volume(day, code):
+    for s in day["stocks"]:
+        if s["code"] == code:
+            return s.get("volume_lots")
+    quote = (day.get("break_quotes") or {}).get(code) or {}
+    return quote.get("volume_lots")
+
+
+def fill_vol_vs_yday(history, dates):
+    """给指定日期的涨停股与断板池补「今日量/昨日量」比值。"""
+    days = sorted(history["days"], key=lambda d: d["date"])
+    by_date = {d["date"]: i for i, d in enumerate(days)}
+    # 需要抓的昨日成交量：(昨日日期, 代码)
+    tasks = {}
+    targets = []  # (记录dict, 今日量, 昨日日期, 代码)
+    for date in dates:
+        idx = by_date.get(date)
+        if not idx:
+            continue
+        day, prev = days[idx], days[idx - 1]
+        for s in day["stocks"]:
+            if s.get("vol_vs_yday") is None and s.get("volume_lots"):
+                targets.append((s, s["volume_lots"], prev["date"], s["code"]))
+        for code, quote in (day.get("break_quotes") or {}).items():
+            if quote.get("vol_vs_yday") is None and quote.get("volume_lots"):
+                targets.append((quote, quote["volume_lots"], prev["date"], code))
+    for _, _, prev_date, code in targets:
+        prev = days[by_date[prev_date]]
+        if _known_volume(prev, code) is None:
+            tasks[(prev_date, code)] = None
+    fetched = {}
+    if tasks:
+        with ThreadPoolExecutor(MAX_WORKERS) as exe:
+            fut_map = {exe.submit(get_stock_detail, code, date): (date, code)
+                       for date, code in tasks}
+            for fut in as_completed(fut_map):
+                detail = fut.result()
+                if detail and detail.get("volume_lots"):
+                    fetched[fut_map[fut]] = detail["volume_lots"]
+    filled = 0
+    for record, today_vol, prev_date, code in targets:
+        prev_vol = _known_volume(days[by_date[prev_date]], code) \
+            or fetched.get((prev_date, code))
+        if prev_vol:
+            record["vol_vs_yday"] = round(today_vol / prev_vol, 2)
+            filled += 1
+    if targets:
+        print(f"📊 量比昨日补齐 {filled}/{len(targets)}")
     return filled
 
 
@@ -146,7 +198,8 @@ if __name__ == "__main__":
     # 最近 10 天里断板行情还没补齐的日期（自愈：某天抓取失败下次补）
     recent_missing = [d["date"] for d in
                       sorted(history["days"], key=lambda x: x["date"])[-10:]
-                      if "break_quotes" not in d]
+                      if "break_quotes" not in d
+                      or any(s.get("vol_vs_yday") is None for s in d["stocks"])]
     if not candidates and not recent_missing:
         print("✅ 最近数据完整，无需抓取")
         exit()
@@ -161,6 +214,7 @@ if __name__ == "__main__":
 
     history["days"].sort(key=lambda x: x["date"])
     filled = fill_break_quotes(history, added + recent_missing)
+    filled += fill_vol_vs_yday(history, added + recent_missing)
     if not added and not filled:
         # 不写文件，避免无意义的提交；缺失日期下次运行继续补
         print("⚠️ 本次没有新增数据（休市或接口未更新），历史库不改动")
