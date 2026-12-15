@@ -102,6 +102,12 @@ def break_pool_for(days, idx):
             # 已断交易日数：上次涨停与所选日之间完整的交易日数，
             # 不含两端（昨日涨停、今日断板 = 0，页面显示"今日断板"）
             item["broken_days"] = idx - li - 1
+            # 当日实际收盘（断板当天不在涨停名单里，行情单独抓存 break_quotes）
+            quote = (days[idx].get("break_quotes") or {}).get(code) or {}
+            item["today_close"] = quote.get("close")
+            item["today_change_pct"] = quote.get("change_pct")
+            item["today_turnover_rate"] = quote.get("turnover_rate")
+            item["today_amount"] = quote.get("amount")
             result.append(item)
     result.sort(key=lambda s: (-s["max_lianban"], s["broken_days"], s["code"]))
     return result

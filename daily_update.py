@@ -2,6 +2,7 @@ import json
 from datetime import datetime, timedelta, timezone
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
+from build_dashboard import break_pool_for
 from get_data import (
     get_stock_detail,
     get_zt_list,
@@ -86,6 +87,37 @@ def fetch_day(query_date):
     }
 
 
+def fill_break_quotes(history, dates):
+    """给指定日期补断板池个股的当日实际行情（收盘/涨跌幅/换手/成交额）。"""
+    days = sorted(history["days"], key=lambda d: d["date"])
+    by_date = {d["date"]: (i, d) for i, d in enumerate(days)}
+    tasks = {}
+    for date in dates:
+        if date not in by_date:
+            continue
+        idx, day = by_date[date]
+        quotes = day.setdefault("break_quotes", {})
+        for item in break_pool_for(days, idx):
+            if item["code"] not in quotes:
+                tasks[(date, item["code"])] = None
+    if not tasks:
+        return 0
+    with ThreadPoolExecutor(MAX_WORKERS) as exe:
+        fut_map = {exe.submit(get_stock_detail, code, date): (date, code)
+                   for date, code in tasks}
+        for fut in as_completed(fut_map):
+            date, code = fut_map[fut]
+            detail = fut.result()
+            if detail and detail.get("close"):
+                by_date[date][1]["break_quotes"][code] = {
+                    k: detail.get(k)
+                    for k in ("close", "change_pct", "turnover_rate", "amount")}
+    filled = sum(1 for date, code in tasks
+                 if code in by_date[date][1]["break_quotes"])
+    print(f"💙 断板行情补齐 {filled}/{len(tasks)}")
+    return filled
+
+
 if __name__ == "__main__":
     print(f"📅 北京时间：{NOW_BJ.strftime('%Y-%m-%d %H:%M')}，今日日期：{TODAY}")
 
@@ -111,7 +143,11 @@ if __name__ == "__main__":
             continue
         candidates.append(day_str)
 
-    if not candidates:
+    # 最近 10 天里断板行情还没补齐的日期（自愈：某天抓取失败下次补）
+    recent_missing = [d["date"] for d in
+                      sorted(history["days"], key=lambda x: x["date"])[-10:]
+                      if "break_quotes" not in d]
+    if not candidates and not recent_missing:
         print("✅ 最近数据完整，无需抓取")
         exit()
 
@@ -123,12 +159,13 @@ if __name__ == "__main__":
             history["days"].append(result)
             added.append(query_date)
 
-    if not added:
+    history["days"].sort(key=lambda x: x["date"])
+    filled = fill_break_quotes(history, added + recent_missing)
+    if not added and not filled:
         # 不写文件，避免无意义的提交；缺失日期下次运行继续补
         print("⚠️ 本次没有新增数据（休市或接口未更新），历史库不改动")
         exit()
 
-    history["days"].sort(key=lambda x: x["date"])
     history["schema_version"] = 2
     history["updated_at"] = datetime.now(BJ_TZ).isoformat(timespec="seconds")
     with open("all_history.json", "w", encoding="utf-8") as f:

@@ -128,7 +128,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:8px 0 20px}
 
   <section class="card break">
     <h2>💙 5 天内断板池（3 板及以上）<span id="breakCount"></span></h2>
-    <div class="sub">最近 5 个交易日最高连板达到 3 板、且今日不在涨停名单里</div>
+    <div class="sub">最近 5 个交易日最高连板达到 3 板、且今日不在涨停名单里；价格为当日实际收盘</div>
     <div id="breakList"></div>
   </section>
 
@@ -243,7 +243,17 @@ function renderBreak(day){
   $("breakList").innerHTML = list.length ? `<div class="grid">${list.map(s => {
     const d = (s.last_limit_date || "").slice(5).replace("-", "/");
     const broken = s.broken_days === 0 ? "今日断板" : `断${s.broken_days}交易日`;
-    return stockCard(s, `<div class="rows"><b>${s.max_lianban}板</b> · ${d}涨停 · ${broken}</div>`);
+    const close = s.today_close ?? s.close;
+    const pct = s.today_change_pct;
+    const pctHtml = pct == null ? "" :
+      ` <span class="${pct >= 0 ? "up" : "down"}">${pct > 0 ? "+" : ""}${fmtNum(pct)}%</span>`;
+    return `<div class="stock">
+      <div><span class="name">${esc(s.name)}</span><span class="code">${esc(s.code)}</span>${badges(s)}</div>
+      <div class="rows"><b>${s.max_lianban}板</b> · ${d}涨停 · ${broken}</div>
+      <div class="rows"><div><b>${esc(s.sector)}</b> · 收盘 <b>${fmtNum(close)}</b>${pctHtml}</div>
+      <div>换手 <b>${fmtNum(s.today_turnover_rate ?? s.turnover_rate)}%</b> · 成交 <b>${fmtMoney(s.today_amount ?? s.amount)}</b></div>
+      <div>流通市值 <b>${fmtMoney(s.actual_float_value ?? s.float_value)}</b></div></div>
+    </div>`;
   }).join("")}</div>` : '<div class="empty">5 天内无 3 板及以上断板个股</div>';
 }
 
