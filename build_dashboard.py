@@ -24,7 +24,7 @@ STOCK_FIELDS = [
     "pre_close", "open", "high", "low", "change_pct", "turnover_rate",
     "amount", "volume_ratio", "amplitude", "float_value",
     "actual_float_value", "market_value", "seal_amount_est",
-    "bid1_volume_lots", "vol_vs_yday",
+    "bid1_volume_lots", "vol_vs_yday", "sector_count",
 ]
 
 

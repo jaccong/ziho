@@ -50,7 +50,7 @@ h2{font-size:16px;margin-bottom:4px}
 .chip{border:none;background:var(--chip);border-radius:999px;
   padding:6px 11px;font-size:13px}
 .chip.active{background:var(--accent);color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:10px}
 .stock{border:1px solid var(--border);border-radius:10px;padding:10px;background:var(--card)}
 .focus .stock{background:var(--amber-bg)}
 .break .stock{background:var(--blue-bg)}
@@ -62,6 +62,13 @@ h2{font-size:16px;margin-bottom:4px}
 .badge.hot{color:var(--red);border-color:var(--red)}
 .rows{margin-top:7px;font-size:12.5px;line-height:1.75;color:var(--muted)}
 .rows b{color:var(--text);font-weight:600}
+.headline{margin-top:6px;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.headline b{color:var(--text);font-weight:600}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:7px 14px;margin-top:9px}
+.m{display:flex;flex-direction:column;min-width:0}
+.m span{font-size:11px;color:var(--muted);line-height:1.3}
+.m b{font-size:13.5px;font-weight:600;color:var(--text);line-height:1.35;
+  font-variant-numeric:tabular-nums;white-space:nowrap}
 .timeline{display:flex;gap:4px;margin-top:7px;align-items:center}
 .dot{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--amber)}
 .dot.on{background:var(--amber)}
@@ -81,7 +88,11 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:8px 0 20px}
 .shot .close{position:fixed;top:10px;right:12px;width:34px;height:34px;
   border-radius:50%;border:1px solid #ddd;background:#fff;color:#666;
   font-size:17px;line-height:1;padding:0}
-@media (max-width:560px){body{padding:10px}.grid{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){body{padding:10px}.card{padding:11px}
+.grid{grid-template-columns:1fr 1fr;gap:8px}.stock{padding:9px}
+.stock .name{font-size:14px}.stock .code{display:none}
+.metrics{gap:6px 10px}.m b{font-size:13px}}
+@media (max-width:360px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -113,7 +124,6 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:8px 0 20px}
         <option value="limit_time">梯队按封板时间</option>
         <option value="turnover_rate">梯队按换手率</option>
         <option value="amount">梯队按成交额</option>
-        <option value="seal_amount_est">梯队按封单额</option>
         <option value="actual_float_value">梯队按流通市值</option>
       </select>
     </div>
@@ -170,14 +180,20 @@ function badges(s){
   return h ? `<span class="badges">${h}</span>` : "";
 }
 
+function metric(label, value){
+  return `<div class="m"><span>${label}</span><b>${value}</b></div>`;
+}
 function stockRows(s){
   const pct = s.change_pct == null ? "" :
     ` <span class="${s.change_pct >= 0 ? "up" : "down"}">${s.change_pct > 0 ? "+" : ""}${fmtNum(s.change_pct)}%</span>`;
-  return `<div class="rows">
-    <div><b>${esc(s.sector)}</b> · 收盘 <b>${fmtNum(s.close)}</b>${pct}</div>
-    <div>封板 <b>${esc(s.limit_time || "—")}</b> · 换手 <b>${fmtNum(s.turnover_rate)}%</b></div>
-    <div>成交 <b>${fmtMoney(s.amount)}</b> · 封单 <b>${fmtMoney(s.seal_amount_est)}</b></div>
-    <div>流通市值 <b>${fmtMoney(s.actual_float_value ?? s.float_value)}</b> · 量比昨 <b>${s.vol_vs_yday == null ? "—" : fmtNum(s.vol_vs_yday) + "倍"}</b></div>
+  return `<div class="headline"><b>${esc(s.sector)}</b> · 收盘 <b>${fmtNum(s.close)}</b>${pct}</div>
+  <div class="metrics">
+    ${metric("封板", esc(s.limit_time || "—"))}
+    ${metric("换手", fmtNum(s.turnover_rate) + "%")}
+    ${metric("成交", fmtMoney(s.amount))}
+    ${metric("量比昨", s.vol_vs_yday == null ? "—" : fmtNum(s.vol_vs_yday) + "倍")}
+    ${metric("流通市值", fmtMoney(s.actual_float_value ?? s.float_value))}
+    ${metric("同板块", s.sector_count == null ? "—" : s.sector_count + "家")}
   </div>`;
 }
 
@@ -250,9 +266,13 @@ function renderBreak(day){
     return `<div class="stock">
       <div><span class="name">${esc(s.name)}</span><span class="code">${esc(s.code)}</span>${badges(s)}</div>
       <div class="rows"><b>${s.max_lianban}板</b> · ${d}涨停 · ${broken}</div>
-      <div class="rows"><div><b>${esc(s.sector)}</b> · 收盘 <b>${fmtNum(close)}</b>${pctHtml}</div>
-      <div>换手 <b>${fmtNum(s.today_turnover_rate ?? s.turnover_rate)}%</b> · 成交 <b>${fmtMoney(s.today_amount ?? s.amount)}</b></div>
-      <div>流通市值 <b>${fmtMoney(s.actual_float_value ?? s.float_value)}</b> · 量比昨 <b>${s.today_vol_vs_yday == null ? "—" : fmtNum(s.today_vol_vs_yday) + "倍"}</b></div></div>
+      <div class="headline"><b>${esc(s.sector)}</b> · 收盘 <b>${fmtNum(close)}</b>${pctHtml}</div>
+      <div class="metrics">
+        ${metric("换手", fmtNum(s.today_turnover_rate ?? s.turnover_rate) + "%")}
+        ${metric("成交", fmtMoney(s.today_amount ?? s.amount))}
+        ${metric("流通市值", fmtMoney(s.actual_float_value ?? s.float_value))}
+        ${metric("量比昨", s.today_vol_vs_yday == null ? "—" : fmtNum(s.today_vol_vs_yday) + "倍")}
+      </div>
     </div>`;
   }).join("")}</div>` : '<div class="empty">5 天内无 3 板及以上断板个股</div>';
 }
@@ -284,7 +304,6 @@ function renderLadder(){
     limit_time: (a,b) => (a.limit_time||"99") < (b.limit_time||"99") ? -1 : 1,
     turnover_rate: (a,b) => (b.turnover_rate||0) - (a.turnover_rate||0),
     amount: (a,b) => (b.amount||0) - (a.amount||0),
-    seal_amount_est: (a,b) => (b.seal_amount_est||0) - (a.seal_amount_est||0),
     actual_float_value: (a,b) => (b.actual_float_value||b.float_value||0) - (a.actual_float_value||a.float_value||0),
   };
   const levels = [...groups.keys()].sort((a,b) => b - a);
@@ -332,7 +351,7 @@ async function init(){
     $("meta").textContent =
       `数据截至 ${state.index.date_range[1]} · 共 ${state.index.total_days} 个交易日`;
     $("footer").textContent =
-      `数据源：开盘红 · 生成于 ${state.index.generated_at || ""} · 封单额为买一量估算`;
+      `数据源：开盘红 · 生成于 ${state.index.generated_at || ""}`;
     $("prevBtn").onclick = () => loadDay(state.dayIdx - 1);
     $("nextBtn").onclick = () => loadDay(state.dayIdx + 1);
     $("latestBtn").onclick = () => loadDay(days.length - 1);
