@@ -64,10 +64,11 @@ h2{font-size:16px;margin-bottom:4px}
 .rows b{color:var(--text);font-weight:600}
 .headline{margin-top:6px;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .headline b{color:var(--text);font-weight:600}
-.metrics{display:grid;grid-template-columns:1fr 1fr;gap:7px 14px;margin-top:9px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:7px 8px;margin-top:9px}
+.metrics.two{grid-template-columns:1fr 1fr}
 .m{display:flex;flex-direction:column;min-width:0}
 .m span{font-size:11px;color:var(--muted);line-height:1.3}
-.m b{font-size:13.5px;font-weight:600;color:var(--text);line-height:1.35;
+.m b{font-size:12.5px;font-weight:600;color:var(--text);line-height:1.35;
   font-variant-numeric:tabular-nums;white-space:nowrap}
 .timeline{display:flex;gap:4px;margin-top:7px;align-items:center}
 .dot{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--amber)}
@@ -91,7 +92,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:8px 0 20px}
 @media (max-width:640px){body{padding:10px}.card{padding:11px}
 .grid{grid-template-columns:1fr 1fr;gap:8px}.stock{padding:9px}
 .stock .name{font-size:14px}.stock .code{display:none}
-.metrics{gap:6px 10px}.m b{font-size:13px}}
+.metrics{gap:6px 6px}.m b{font-size:12px}}
 @media (max-width:360px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
@@ -267,7 +268,7 @@ function renderBreak(day){
       <div><span class="name">${esc(s.name)}</span><span class="code">${esc(s.code)}</span>${badges(s)}</div>
       <div class="rows"><b>${s.max_lianban}板</b> · ${d}涨停 · ${broken}</div>
       <div class="headline"><b>${esc(s.sector)}</b> · 收盘 <b>${fmtNum(close)}</b>${pctHtml}</div>
-      <div class="metrics">
+      <div class="metrics two">
         ${metric("换手", fmtNum(s.today_turnover_rate ?? s.turnover_rate) + "%")}
         ${metric("成交", fmtMoney(s.today_amount ?? s.amount))}
         ${metric("流通市值", fmtMoney(s.actual_float_value ?? s.float_value))}
