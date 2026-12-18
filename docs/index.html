@@ -82,7 +82,8 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:8px 0 20px}
 .shot[hidden]{display:none}
 .shot .date{font-size:13px;color:#666;text-align:center;margin-bottom:10px}
 .shot h2{font-size:18px;margin:14px 0 8px}
-.shot h2.focus-t{color:#b54708}.shot h2.break-t{color:#175cd3}
+.shot h2.focus-t{color:#b54708}.shot h2.break-t{color:#175cd3}.shot h2.lian-t{color:#d92d20}
+.shot .names span small{color:#888;font-weight:400;font-size:12px;margin-left:3px}
 .shot .names{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 6px}
 .shot .names span{font-size:16px;font-weight:600;text-align:center;
   border:1px solid #e2e7f0;border-radius:8px;padding:7px 2px;white-space:nowrap}
@@ -282,14 +283,20 @@ function openShot(){
   const day = state.index.days[state.dayIdx];
   const focus = currentFocus(day);
   const brk = day.break_pool.filter(matches);
-  const names = list => list.length
-    ? `<div class="names">${list.map(s => `<span>${esc(s.name)}</span>`).join("")}</div>`
+  const lian = state.stocks.filter(s => s.lianban > 1 && matches(s))
+    .sort((a, b) => b.lianban - a.lianban ||
+      ((a.limit_time || "99") < (b.limit_time || "99") ? -1 : 1));
+  const names = (list, fmt) => list.length
+    ? `<div class="names">${list.map(s =>
+        `<span>${esc(s.name)}${fmt ? fmt(s) : ""}</span>`).join("")}</div>`
     : '<div class="empty">无</div>';
   const filterNote = state.sector !== "all" ? ` · ${esc(state.sector)}` : "";
   $("shotBody").innerHTML =
     `<div class="date">${day.date}${filterNote}</div>
      <h2 class="focus-t">🔥 重点关注（${focus.length}）</h2>${names(focus)}
-     <h2 class="break-t">💙 断板池（${brk.length}）</h2>${names(brk)}`;
+     <h2 class="break-t">💙 断板池（${brk.length}）</h2>${names(brk)}
+     <h2 class="lian-t">🧱 连板个股（${lian.length}）</h2>${names(lian,
+       s => `<small>${s.lianban}板</small>`)}`;
   $("shotView").hidden = false;
 }
 
