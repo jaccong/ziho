@@ -82,10 +82,10 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:8px 0 20px}
 .shot[hidden]{display:none}
 .shot .date{font-size:13px;color:#666;text-align:center;margin-bottom:10px}
 .shot h2{font-size:18px;margin:14px 0 8px}
-.shot h2.focus-t{color:#b54708}.shot h2.break-t{color:#175cd3}.shot h2.lian-t{color:#d92d20}
+.shot h2.focus-t{color:#b54708}.shot h2.break-t{color:#175cd3}.shot h2.lian-t{color:#d92d20}.shot h2.first-t{color:#b54708}
 .shot .names span small{color:#888;font-weight:400;font-size:12px;margin-left:3px}
-.shot .names{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 6px}
-.shot .names span{font-size:16px;font-weight:600;text-align:center;
+.shot .names{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 6px}
+.shot .names span{font-size:14px;font-weight:600;text-align:center;
   border:1px solid #e2e7f0;border-radius:8px;padding:7px 2px;white-space:nowrap}
 .shot .close{position:fixed;top:10px;right:12px;width:34px;height:34px;
   border-radius:50%;border:1px solid #ddd;background:#fff;color:#666;
@@ -134,7 +134,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:8px 0 20px}
 
   <section class="card focus">
     <h2>🔥 今日重点关注 <span id="focusCount"></span></h2>
-    <div class="sub">断过又回来的涨停股：往回累计 4 个未涨停日停止，X 天 Y 板且非连续涨停</div>
+    <div class="sub">断过又回来的涨停股：短档往回累计 4 个未涨停日停止；长强档近 15 日 ≥6 板且密度 ≥50%（如 13天8板、12天6板）</div>
     <div id="focusList"></div>
   </section>
 
@@ -286,6 +286,8 @@ function openShot(){
   const lian = state.stocks.filter(s => s.lianban > 1 && matches(s))
     .sort((a, b) => b.lianban - a.lianban ||
       ((a.limit_time || "99") < (b.limit_time || "99") ? -1 : 1));
+  const first = state.stocks.filter(s => s.lianban <= 1 && matches(s))
+    .sort((a, b) => (a.limit_time || "99") < (b.limit_time || "99") ? -1 : 1);
   const names = (list, fmt) => list.length
     ? `<div class="names">${list.map(s =>
         `<span>${esc(s.name)}${fmt ? fmt(s) : ""}</span>`).join("")}</div>`
@@ -296,7 +298,8 @@ function openShot(){
      <h2 class="focus-t">🔥 重点关注（${focus.length}）</h2>${names(focus)}
      <h2 class="break-t">💙 断板池（${brk.length}）</h2>${names(brk)}
      <h2 class="lian-t">🧱 连板个股（${lian.length}）</h2>${names(lian,
-       s => `<small>${s.lianban}板</small>`)}`;
+       s => `<small>${s.lianban}板</small>`)}
+     <h2 class="first-t">🌱 首板个股（${first.length}）</h2>${names(first)}`;
   $("shotView").hidden = false;
 }
 

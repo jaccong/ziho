@@ -6,7 +6,9 @@
 - docs/data/day/YYYY-MM-DD.json：单日涨停梯队明细，切换日期时按需加载
 
 重点关注 / 断板池口径与旧 5.html 完全一致：
-- 重点关注：从所选日往回，累计 4 个未涨停交易日停止；X 天 Y 板且 X != Y。
+- 重点关注（两档）：短档从所选日往回累计 4 个未涨停交易日停止，
+  X 天 Y 板且 X != Y；长强档近 15 个交易日涨停 >= 6 板且密度 >= 50%
+  （如 13 天 8 板、12 天 6 板），命中长强档时按长档口径显示。
 - 断板池：含所选日在内最近 5 个交易日，最高连板 >= 3 且所选日未涨停。
 """
 import json
@@ -54,7 +56,13 @@ def focus_for(days, idx, present=None):
         if not up_offsets:
             continue
         span, boards = max(up_offsets), len(up_offsets)
-        if span == boards:  # 连续涨停，旧口径排除
+        # 长强档：近 15 日 >=6 板且密度 >=50%，优先按长档显示
+        long_ups = [o + 1 for o in range(15) if idx - o in seen]
+        long_span, long_boards = max(long_ups), len(long_ups)
+        if (long_boards >= 6 and long_span != long_boards
+                and long_boards / long_span >= 0.5):
+            span, boards = long_span, long_boards
+        elif span == boards:  # 连续涨停，旧口径排除
             continue
         result.append({
             "code": stock["code"],

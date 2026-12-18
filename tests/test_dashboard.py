@@ -29,6 +29,24 @@ class FocusTest(unittest.TestCase):
         self.assertEqual(focus[0]["timeline"], "101")
 
 
+class FocusLongTest(unittest.TestCase):
+    def test_long_strong_13_days_8_boards_and_12_days_6_boards(self):
+        # A: 13 天 8 板；B: 12 天 6 板；C: 15 天 6 板密度不足且短档不命中
+        spec = [[] for _ in range(15)]
+        for i in (2, 4, 6, 8, 10, 12, 13, 14):
+            spec[i].append(("A", 1))
+        for i in (3, 5, 7, 9, 11, 14):
+            spec[i].append(("B", 1))
+        for i in (0, 2, 4, 6, 8, 14):
+            spec[i].append(("C", 1))
+        focus = {f["code"]: f for f in focus_for(days(spec), 14)}
+        self.assertEqual((focus["A"]["span_days"], focus["A"]["board_count"]),
+                         (13, 8))
+        self.assertEqual((focus["B"]["span_days"], focus["B"]["board_count"]),
+                         (12, 6))
+        self.assertNotIn("C", focus)
+
+
 class BreakPoolTest(unittest.TestCase):
     def test_three_board_broken_within_five_days(self):
         data = days([
