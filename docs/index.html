@@ -43,8 +43,9 @@ button:disabled{opacity:.4;cursor:default}
 h2{font-size:16px;margin-bottom:4px}
 .sub{color:var(--muted);font-size:12px;margin-bottom:10px}
 .focus{border-left:4px solid var(--amber)}
+.voltop{border-left:4px solid var(--red)}
 .break{border-left:4px solid var(--blue)}
-.focus h2{color:var(--amber)} .break h2{color:var(--blue)}
+.focus h2{color:var(--amber)} .break h2{color:var(--blue)} .voltop h2{color:var(--red)}
 .level h2{color:var(--red)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{border:none;background:var(--chip);border-radius:999px;
@@ -136,6 +137,12 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:8px 0 20px}
     <h2>🔥 今日重点关注 <span id="focusCount"></span></h2>
     <div class="sub">断过又回来的涨停股：短档往回累计 4 个未涨停日停止；长强档近 15 日 ≥6 板且密度 ≥50%（如 13天8板、12天6板）</div>
     <div id="focusList"></div>
+  </section>
+
+  <section class="card voltop">
+    <h2>📈 今日量比前三</h2>
+    <div class="sub">连板个股（2 板及以上）按量比昨从大到小取前三</div>
+    <div id="volTopList"></div>
   </section>
 
   <section class="card break">
@@ -255,6 +262,17 @@ function renderFocus(day){
   }).join("")}</div>` : '<div class="empty">无符合条件个股</div>';
 }
 
+function renderVolTop(){
+  const list = state.stocks
+    .filter(s => s.lianban > 1 && s.vol_vs_yday != null && matches(s))
+    .sort((a, b) => b.vol_vs_yday - a.vol_vs_yday)
+    .slice(0, 3);
+  $("volTopList").innerHTML = list.length
+    ? `<div class="grid">${list.map((s, i) => stockCard(s,
+        `<div class="rows"><b>量比昨第 ${i + 1}</b> · 当前 ${s.lianban} 板</div>`)).join("")}</div>`
+    : '<div class="empty">无连板个股</div>';
+}
+
 function renderBreak(day){
   const list = day.break_pool.filter(matches);
   $("breakCount").textContent = `(${list.length}/${day.break_pool.length})`;
@@ -335,6 +353,7 @@ function render(){
   renderKpis(day, prev);
   renderSectors(day);
   renderFocus(day);
+  renderVolTop();
   renderBreak(day);
   renderLadder();
 }
