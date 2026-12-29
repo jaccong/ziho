@@ -141,7 +141,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:8px 0 20px}
 
   <section class="card voltop">
     <h2>📈 今日量比前三</h2>
-    <div class="sub">连板个股（2 板及以上）按量比昨从大到小取前三</div>
+    <div class="sub">全部涨停股（含首板）按量比昨从大到小取前三</div>
     <div id="volTopList"></div>
   </section>
 
@@ -264,13 +264,13 @@ function renderFocus(day){
 
 function renderVolTop(){
   const list = state.stocks
-    .filter(s => s.lianban > 1 && s.vol_vs_yday != null && matches(s))
+    .filter(s => s.vol_vs_yday != null && matches(s))
     .sort((a, b) => b.vol_vs_yday - a.vol_vs_yday)
     .slice(0, 3);
   $("volTopList").innerHTML = list.length
     ? `<div class="grid">${list.map((s, i) => stockCard(s,
         `<div class="rows"><b>量比昨第 ${i + 1}</b> · 当前 ${s.lianban} 板</div>`)).join("")}</div>`
-    : '<div class="empty">无连板个股</div>';
+    : '<div class="empty">无涨停个股</div>';
 }
 
 function renderBreak(day){
